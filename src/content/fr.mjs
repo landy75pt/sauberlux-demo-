@@ -28,6 +28,7 @@ export default {
   },
 
   home: {
+    refs: { eyebrow: 'Références', title: 'Une sélection de nos <em>références</em>', text: 'Cabinets médicaux, crèches, entreprises et associations de la région zurichoise font confiance à Sauberlux.' },
     title: 'Sauberlux – Nettoyage & facility management à Zurich',
     desc: 'Nettoyage d’entretien, nettoyage ponctuel et facility management à Zurich. Des équipes fixes, assurées en responsabilité civile, un suivi personnel. Réservez en ligne ou demandez une offre.',
     hero: {

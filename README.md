@@ -65,8 +65,8 @@ Gefunden beim Durchgehen aller Seiten (Stand 2. Dezember 2026):
 - **Texte neu geschrieben**: kurz, sicher, warm, auf den Nutzen fokussiert (Zeit, Ruhe, makellose Räume, vertrautes Team). Duplikate entfernt.
 - **Team im Mittelpunkt**: Einheitliche Porträts (gleicher Hintergrund, gleicher Bildausschnitt), Fotostreifen auf der Startseite, Filter nach Bereich auf der Teamseite.
 - **Ein Wort vom Inhaber** auf der Unternehmensseite (Entwurf, bitte freigeben).
-- **Keine Kundenkommentare und keine Kundenfotos/-logos** (auf Wunsch des Inhabers). Vertrauen entsteht über Team, Zahlen und Haftpflichtversicherung.
-- **Vertrauenszahlen** nur mit echten Fakten (10 Personen, Zweierteams, 1 Ansprechperson, 3 Leistungsbereiche).
+- **Keine Kundenkommentare und keine Kundenfotos** (auf Wunsch des Inhabers). Referenzen nur als Logos (Laufband auf der Startseite, Raster auf «Unternehmen»), mit Link zur Website der Kundschaft.
+- **Keine Zahlen zur Teamgrösse** auf der Startseite (auf Wunsch des Inhabers).
 - **Online-Buchung (Maquette)**: PLZ-Prüfung (Kanton Zürich), mind. 2 Stunden, Zeitblöcke, Preis live (CHF 38/h als Beispielwert), keine echte Zahlung.
 - **DEIA Shop**: Produkte freigestellt (Hintergrund entfernt), Preise CHF 7.90 / 8.90, Knopf deaktiviert «Bald erhältlich», Benachrichtigung per E-Mail (Demo: nur lokal gespeichert).
 - **App My Sauberlux**: Smartphone-Mock-up mit Plan für 2 Monate, Extrawünschen, Assistentin Elsa (Text/Sprache), Erinnerung am Vortag, Karte/TWINT; Store-Abzeichen «bald verfügbar».

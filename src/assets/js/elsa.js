@@ -27,7 +27,7 @@
 
   const KNOWLEDGE = `
 Sauberlux GmbH – Reinigung & Facility Management, Wehntalerstrasse 102, 8057 Zürich. Tel. 044 350 21 13, Mobile 079 211 18 10, info@sauberlux.ch. Region Zürich (Kanton Zürich).
-Inhaber: Carlos Silva (über 25 Jahre Unternehmer). CFO: Andreia Silva. Team: 10 Menschen, fest angestellt; Einsätze in Zweierteams; Kundschaft hat immer das gleiche, feste Team und eine feste Ansprechperson.
+Inhaber: Carlos Silva (über 25 Jahre Unternehmer). CFO: Andreia Silva. Team: fest angestellt; Einsätze in Zweierteams; Kundschaft hat immer das gleiche, feste Team und eine feste Ansprechperson.
 Die Sauberlux ist haftpflichtversichert (nie eine Deckungssumme nennen).
 Leistungen:
 1) Unterhaltsreinigung: regelmässig (wöchentlich, mehrmals pro Woche oder individuell) für Privathaushalte, Praxen, Büros, Gewerbeflächen. Auch vor der Öffnung, abends oder am Wochenende.

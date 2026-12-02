@@ -28,6 +28,7 @@ export default {
   },
 
   home: {
+    refs: { eyebrow: 'Clients', title: 'A selection of our <em>clients</em>', text: 'Medical practices, nurseries, companies and clubs across the Zurich region trust Sauberlux.' },
     title: 'Sauberlux – Cleaning & Facility Management in Zurich',
     desc: 'Regular cleaning, one-off cleaning and facility management in Zurich. Dedicated teams, fully insured, personal service. Book online or request a quote today.',
     hero: {

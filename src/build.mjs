@@ -68,6 +68,31 @@ const TEAM = [
   ['Matilde', 'spezial', 'team-matilde'], ['Sandra', 'unterhalt', 'team-sandra'],
 ];
 
+// Referenzen (nur Logos, keine Kundenstimmen)
+const REFS = [
+  ['Arztpraxis Uetikon', 'https://praxis-uetikon.ch/', 'arztpraxis-uetikon.webp'],
+  ['CUTISS AG', 'https://cutiss.swiss/de/cutiss-ag/', 'cutiss.png'],
+  ['AVA Gynäkologie & Geburtshilfe', 'https://www.avagyn.ch/', 'ava.svg'],
+  ['Praxis am Grendelbach', '', 'praxis-grendelbach.svg'],
+  ['Herzpraxen am See', 'https://amsee.ch/', 'herzpraxen-am-see.svg'],
+  ['Bubblebox', 'https://bubblebox.ch/', 'bubblebox.png'],
+  ['Schwager Immobilien AG', '', 'schwager-immobilien.svg'],
+  ['Lake Side Kids', 'https://www.kita-lakesidekids.ch', 'lake-side-kids.webp'],
+  ['MBT Schweiz', 'https://mbt-schweiz.ch/', 'mbt.svg'],
+  ['Volleyballclub Wetzikon', 'https://vbc-wetzikon.ch/web/', 'vbc-wetzikon.svg'],
+  ['Drawart Studio', 'https://www.drawart.ch', 'drawart.svg'],
+];
+const refLogo = ([n, url, f], hidden = false) => {
+  const img = `<img src="${asset('img/refs/' + f)}" alt="${hidden ? '' : esc(n)}" loading="lazy" height="56">`;
+  return url ? `<a class="ref" href="${url}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}>${img}</a>` : `<span class="ref"${hidden ? ' aria-hidden="true"' : ''}>${img}</span>`;
+};
+function refsSection(L, grid = false) {
+  const R = L.home.refs;
+  const head = `<div class="refs__head">${eyebrow(R.eyebrow)}<h2 class="h3 rv">${R.title}</h2><p class="rv">${R.text}</p></div>`;
+  if (grid) return `<section class="sec refs refs--grid"><div class="wrap">${head}<div class="refs__grid">${REFS.map((r) => refLogo(r)).join('')}</div></div></section>`;
+  return `<section class="refs"><div class="wrap">${head}</div><div class="marquee"><div class="marquee__track">${REFS.map((r) => refLogo(r)).join('')}${REFS.map((r) => refLogo(r, true)).join('')}</div></div></section>`;
+}
+
 // ---------- layout ----------
 function header(L, slug, { dark = false } = {}) {
   const c = L.common.nav;
@@ -283,12 +308,7 @@ function home(L) {
   </div>
 </section>
 
-<section class="numbers">
-  <div class="wrap">
-    <h2 class="h3 numbers__t rv">${H.numbers.title}</h2>
-    <dl class="numbers__grid">${H.numbers.items.map((x, i) => `<div class="rv" style="--d:${i * 80}ms"><dt><span data-count="${x.n}">${x.n}</span>${x.s}</dt><dd>${x.l}</dd></div>`).join('')}</dl>
-  </div>
-</section>
+${refsSection(L)}
 
 <section class="sec steps">
   <div class="wrap steps__in">
@@ -429,6 +449,7 @@ function company(L) {
   <h2 class="h2 rv">${C.leadTitle}</h2>
   <div class="leaders__grid">${C.leaders.map((p, i) => `<figure class="person person--lg rv" style="--d:${i * 100}ms">${pic(p.img, p.n, { sizes: '(min-width: 900px) 30vw, 50vw', w: 960, h: 1154 })}<figcaption><strong>${p.n}</strong><span>${p.r}</span></figcaption></figure>`).join('')}</div>
 </div></section>
+${refsSection(L, true)}
 <section class="sec values"><div class="wrap">
   <h2 class="h2 rv">${C.valuesTitle}</h2>
   <div class="values__grid">${C.values.map((v, i) => `<article class="rv" style="--d:${(i % 2) * 90}ms"><span class="values__n">0${i + 1}</span><h3>${v.t}</h3><p>${v.d}</p></article>`).join('')}</div>
