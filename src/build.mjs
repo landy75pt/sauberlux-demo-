@@ -87,7 +87,7 @@ const REFS = [
   ['Drawart Studio', 'https://www.drawart.ch', 'drawart.svg'],
 ];
 const refCard = ([n, url, f], i) => {
-  const inner = `<span class="pcard__logo"><img src="${asset('img/refs/' + f)}" alt="${esc(n)}" loading="lazy"></span><span class="pcard__name">${n}</span>${url ? `<span class="pcard__go">Website ${icon('arrow')}</span>` : ''}`;
+  const inner = `<span class="pcard__logo"><img src="${asset('img/refs/' + f)}" alt="${esc(n)}" loading="lazy"></span><span class="pcard__name">${n}</span>`;
   return url ? `<a class="pcard rv" style="--d:${(i % 6) * 50}ms" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="pcard rv" style="--d:${(i % 6) * 50}ms">${inner}</div>`;
 };
 function refsSection(L) {
@@ -304,8 +304,6 @@ function home(L) {
   <div class="hero__scroll" aria-hidden="true"><span></span>${H.hero.scroll}</div>
 </section>
 
-${refsSection(L)}
-
 <section class="sec intro">
   <div class="wrap">
     ${eyebrow(H.intro.eyebrow)}
@@ -334,6 +332,8 @@ ${refsSection(L)}
     <div class="why__grid">${H.why.items.map((x, i) => `<article class="why__item rv" style="--d:${(i % 3) * 80}ms"><span class="why__ico">${icon(x.i)}</span><h3>${x.t}</h3><p>${x.d}</p></article>`).join('')}</div>
   </div>
 </section>
+
+${refsSection(L)}
 
 <section class="people">
   <div class="wrap">
