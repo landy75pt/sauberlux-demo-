@@ -13,7 +13,9 @@ import { impressum, datenschutz } from './content/legal.mjs';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SRC = path.join(ROOT, 'src');
 const OUT = path.join(ROOT, 'dist');
-const BASE = (process.env.BASE || '/').replace(/\/?$/, '/');
+// RELATIVE=1 → all internal URLs relative (e.g. for hosts that serve the site under an unknown sub-path)
+const RELATIVE = !!process.env.RELATIVE;
+const BASE = RELATIVE ? '@@B@@/' : (process.env.BASE || '/').replace(/\/?$/, '/');
 const SITE = (process.env.SITE || 'https://sauberlux-demo.onrender.com').replace(/\/$/, '');
 const LANGS = [de, fr, it, en];
 const VERSION = Date.now().toString(36);
@@ -155,7 +157,7 @@ function page(L, slug, { title, desc, body, dark = false, extraLd = [] }) {
 <html lang="${L.locale}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(strip(title))}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="noindex, nofollow">
@@ -653,6 +655,13 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const write = (rel, html) => {
   const f = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
+  if (RELATIVE) {
+    const up = '../'.repeat(rel.split('/').length - 1);
+    html = html
+      .replace(/((?:href|action)=")@@B@@\/((?:[^"#?]*\/)?)((?:[?#][^"]*)?)"/g, '$1@@B@@/$2index.html$3"')
+      .replace(/url=@@B@@\/([^"]*\/)"/g, 'url=@@B@@/$1index.html"')
+      .replaceAll('@@B@@/', up || './');
+  }
   fs.writeFileSync(f, html);
 };
 for (const L of LANGS) {
