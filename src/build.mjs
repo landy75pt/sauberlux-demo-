@@ -29,7 +29,7 @@ const COMPANY = {
 // ---------- helpers ----------
 const PAGES = ['', 'dienstleistungen', 'unterhaltsreinigung', 'reinigungsdienst', 'facility-management', 'unternehmen', 'team', 'offene-stellen', 'kontakt', 'buchen', 'shop', 'app', 'impressum', 'datenschutz'];
 const prefix = (L) => (L.lang === 'de' ? '' : `${L.lang}/`);
-const href = (L, slug = '') => BASE + prefix(L) + (slug ? `${slug}/` : '');
+const href = (L, slug = '') => { const [sl, hash] = slug.split('#'); return BASE + prefix(L) + (sl ? `${sl}/` : '') + (hash ? '#' + hash : ''); };
 const abs = (L, slug = '') => SITE + '/' + prefix(L) + (slug ? `${slug}/` : '');
 const asset = (p) => `${BASE}assets/${p}?v=${VERSION}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -68,6 +68,10 @@ const TEAM = [
   ['Matilde', 'spezial', 'team-matilde'], ['Sandra', 'unterhalt', 'team-sandra'],
 ];
 
+// Elsa-Begrüssungsvideo: src/assets/video/elsa-intro-<lang>.mp4, sonst elsa-intro.mp4 (falls vorhanden)
+const VIDEO_DIR = path.join(SRC, 'assets/video');
+const elsaVideo = (L) => [`elsa-intro-${L.lang}.mp4`, 'elsa-intro.mp4'].find((f) => fs.existsSync(path.join(VIDEO_DIR, f))) || '';
+
 // Referenzen (nur Logos, keine Kundenstimmen)
 const REFS = [
   ['Arztpraxis Uetikon', 'https://praxis-uetikon.ch/', 'arztpraxis-uetikon.webp'],
@@ -82,15 +86,19 @@ const REFS = [
   ['Volleyballclub Wetzikon', 'https://vbc-wetzikon.ch/web/', 'vbc-wetzikon.svg'],
   ['Drawart Studio', 'https://www.drawart.ch', 'drawart.svg'],
 ];
-const refLogo = ([n, url, f], hidden = false) => {
-  const img = `<img src="${asset('img/refs/' + f)}" alt="${hidden ? '' : esc(n)}" loading="lazy" height="56">`;
-  return url ? `<a class="ref" href="${url}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1" aria-hidden="true"' : ''}>${img}</a>` : `<span class="ref"${hidden ? ' aria-hidden="true"' : ''}>${img}</span>`;
+const refCard = ([n, url, f], i) => {
+  const inner = `<span class="pcard__logo"><img src="${asset('img/refs/' + f)}" alt="${esc(n)}" loading="lazy"></span><span class="pcard__name">${n}</span>${url ? `<span class="pcard__go">Website ${icon('arrow')}</span>` : ''}`;
+  return url ? `<a class="pcard rv" style="--d:${(i % 6) * 50}ms" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="pcard rv" style="--d:${(i % 6) * 50}ms">${inner}</div>`;
 };
-function refsSection(L, grid = false) {
+function refsSection(L) {
   const R = L.home.refs;
-  const head = `<div class="refs__head">${eyebrow(R.eyebrow)}<h2 class="h3 rv">${R.title}</h2><p class="rv">${R.text}</p></div>`;
-  if (grid) return `<section class="sec refs refs--grid"><div class="wrap">${head}<div class="refs__grid">${REFS.map((r) => refLogo(r)).join('')}</div></div></section>`;
-  return `<section class="refs"><div class="wrap">${head}</div><div class="marquee"><div class="marquee__track">${REFS.map((r) => refLogo(r)).join('')}${REFS.map((r) => refLogo(r, true)).join('')}</div></div></section>`;
+  return `<section class="sec partners" id="referenzen"><div class="wrap">
+  <div class="partners__head">
+    <div>${eyebrow(R.eyebrow)}<h2 class="h2 rv">${R.title}</h2><p class="rv">${R.text}</p></div>
+    <div class="partners__count rv"><strong>${REFS.length}</strong><span>${R.count}</span></div>
+  </div>
+  <div class="partners__grid">${REFS.map(refCard).join('')}</div>
+</div></section>`;
 }
 
 // ---------- layout ----------
@@ -99,7 +107,7 @@ function header(L, slug, { dark = false } = {}) {
   const svc = ['unterhaltsreinigung', 'reinigungsdienst', 'facility-management'];
   const navItems = [
     ['dienstleistungen', c.services, svc.map((s) => [s, L.home.services.items[s].t])],
-    ['unternehmen', c.company, [['team', c.team], ['offene-stellen', c.jobs]]],
+    ['unternehmen', c.company, [['unternehmen#referenzen', L.home.refs.eyebrow], ['team', c.team], ['offene-stellen', c.jobs]]],
     ['shop', c.shop], ['app', c.app], ['kontakt', c.contact],
   ];
   const active = (s, subs) => (s === slug || (subs || []).some(([x]) => x === slug) ? ' aria-current="page"' : '');
@@ -206,6 +214,7 @@ ${alts}
 <link rel="stylesheet" href="${asset('css/main.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="${asset('js/main.js')}" defer></script>
+${elsaVideo(L) ? `<meta name="elsa-video" content="${asset('video/' + elsaVideo(L))}">` : ''}
 <script src="${asset('js/elsa.js')}" defer></script>
 ${ld}
 </head>
@@ -294,6 +303,8 @@ function home(L) {
   <div class="hero__scroll" aria-hidden="true"><span></span>${H.hero.scroll}</div>
 </section>
 
+${refsSection(L)}
+
 <section class="sec intro">
   <div class="wrap">
     ${eyebrow(H.intro.eyebrow)}
@@ -308,7 +319,6 @@ function home(L) {
   </div>
 </section>
 
-${refsSection(L)}
 
 <section class="sec steps">
   <div class="wrap steps__in">
@@ -449,7 +459,7 @@ function company(L) {
   <h2 class="h2 rv">${C.leadTitle}</h2>
   <div class="leaders__grid">${C.leaders.map((p, i) => `<figure class="person person--lg rv" style="--d:${i * 100}ms">${pic(p.img, p.n, { sizes: '(min-width: 900px) 30vw, 50vw', w: 960, h: 1154 })}<figcaption><strong>${p.n}</strong><span>${p.r}</span></figcaption></figure>`).join('')}</div>
 </div></section>
-${refsSection(L, true)}
+${refsSection(L)}
 <section class="sec values"><div class="wrap">
   <h2 class="h2 rv">${C.valuesTitle}</h2>
   <div class="values__grid">${C.values.map((v, i) => `<article class="rv" style="--d:${(i % 2) * 90}ms"><span class="values__n">0${i + 1}</span><h3>${v.t}</h3><p>${v.d}</p></article>`).join('')}</div>

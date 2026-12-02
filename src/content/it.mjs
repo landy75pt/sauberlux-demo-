@@ -28,7 +28,7 @@ export default {
   },
 
   home: {
-    refs: { eyebrow: 'Referenze', title: 'Una selezione delle nostre <em>referenze</em>', text: 'Studi medici, asili nido, aziende e associazioni della regione di Zurigo si affidano a Sauberlux.' },
+    refs: { eyebrow: 'Referenze', title: 'Una selezione delle nostre <em>referenze</em>', text: 'Studi medici, asili nido, aziende e associazioni della regione di Zurigo si affidano a Sauberlux.', count: "aziende, studi e associazioni partner" },
     title: "Sauberlux – Pulizie & Facility Management a Zurigo",
     desc: "Pulizia di manutenzione, servizio di pulizia e facility management a Zurigo. Team fissi, assicurati RC, seguiti personalmente. Prenotate online o richiedete un'offerta.",
     hero: {

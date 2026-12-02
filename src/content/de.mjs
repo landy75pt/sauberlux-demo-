@@ -28,7 +28,7 @@ export default {
   },
 
   home: {
-    refs: { eyebrow: 'Referenzen', title: 'Eine Auswahl unserer <em>Referenzen</em>', text: 'Praxen, Kitas, Unternehmen und Vereine in der Region Zürich vertrauen auf Sauberlux.' },
+    refs: { eyebrow: 'Referenzen', title: 'Eine Auswahl unserer <em>Referenzen</em>', text: 'Praxen, Kitas, Unternehmen und Vereine in der Region Zürich vertrauen auf Sauberlux.', count: "Partnerunternehmen, Praxen und Vereine" },
     title: 'Sauberlux – Reinigung & Facility Management in Zürich',
     desc: 'Unterhaltsreinigung, Reinigungsdienst und Facility Management in Zürich. Feste Teams, haftpflichtversichert, persönlich betreut. Jetzt online buchen oder Offerte anfordern.',
     hero: {

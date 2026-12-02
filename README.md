@@ -101,3 +101,12 @@ Gefunden beim Durchgehen aller Seiten (Stand 2. Dezember 2026):
 - [ ] DEIA-Shop mit Zahlungsanbieter verbinden, sobald die Produkte verfügbar sind
 - [ ] `noindex` entfernen, Demo-Hinweis entfernen, Domain sauberlux.ch umstellen, Weiterleitungen alter URLs einrichten
 - [ ] Google Business Profile verknüpfen, Search Console einrichten
+
+## Elsa – Begrüssungsvideo einsetzen
+
+Elsa begrüsst die Kundschaft mit ihrem Porträt und dem Text. Ein echtes Video (z. B. mit HeyGen oder D-ID erstellt) wird automatisch verwendet, sobald es hier liegt:
+
+- `src/assets/video/elsa-intro-de.mp4` (und `-fr`, `-it`, `-en`), oder eine Datei für alle Sprachen: `src/assets/video/elsa-intro.mp4`
+- Format: MP4 (H.264 + AAC), quadratisch (z. B. 720×720), Gesicht mittig, max. ca. 5 MB, 15–25 Sekunden
+
+Das Video spielt beim Öffnen von Elsa, mit Ton (Lautsprecher-Knopf zum Stummschalten), der Text läuft synchron darunter.
