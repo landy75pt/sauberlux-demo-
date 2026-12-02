@@ -93,7 +93,7 @@ FAKTEN:${KNOWLEDGE}`;
 .elsa-intro__av{position:relative;width:min(250px,64vw);aspect-ratio:1;margin-top:6px}
 .elsa-intro .ring{position:absolute;inset:0;border-radius:50%;border:2px solid #2ba8e0;opacity:0}
 .elsa-intro.talking .ring{animation:elsaRing 1.8s ease-out infinite}.elsa-intro.talking .ring.r2{animation-delay:.9s}
-.elsa-intro.talking .elsa-intro__name{margin:0;font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0971b5}
+.elsa-intro__name{margin:0;font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0971b5}
 .elsa-intro__txt{margin:0;min-height:7.5em;padding:14px 16px;border-radius:18px;background:#fff;color:#0d1b26;font-size:15px;line-height:1.55;box-shadow:0 2px 10px rgba(4,35,58,.06)}
 @keyframes elsaRing{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.32);opacity:0}}
 @keyframes elsaBreath{50%{transform:scale(1.025)}}
@@ -127,8 +127,7 @@ FAKTEN:${KNOWLEDGE}`;
     (async () => {
       for (let i = 0; i < 50 && !(window.claude && typeof window.claude.use === 'function'); i++) await new Promise((r) => setTimeout(r, 200));
       if (!window.claude || typeof window.claude.use !== 'function') return ttsReady(null);
-      try { tts = await window.claude.use('tts'); } catch { tts = null; }
-      ttsReady(tts);
+      ttsReady(null); // no synthetic voice (owner's decision)
       try { sample = await window.claude.use('sample'); } catch { sample = null; }
       if (tts && typeof onTts === 'function') onTts();
     })();
@@ -175,15 +174,9 @@ FAKTEN:${KNOWLEDGE}`;
     if (tts) onTts();
     sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('elsa-sound', soundOn ? '1' : '0'); } catch {} if (vid) vid.muted = !soundOn; if (!soundOn) { try { tts && tts.stop(); } catch {} } paintSnd(); };
     const stopVoice = () => { if (vid && !vid.paused) vid.pause(); try { tts && tts.stop(); } catch {} };
-    // Natural voice: Claude voice in the claude.ai runtime (tts capability). No robotic browser voice.
+    // No synthetic voice: sound only comes from an optional intro video.
     const note = panel.querySelector('.elsa-note');
-    const say = async (text) => {
-      if (!soundOn || !text) return false;
-      if (!tts) tts = await Promise.race([ttsP, new Promise((r) => setTimeout(() => r(null), 3000))]);
-      if (!tts) { if (window.claude) note.textContent = T.soundErr + ' (tts) · ' + T.demo; return false; }
-      try { await tts.speak(String(text).replace(/\s+/g, ' ').slice(0, 1900), { voice: 'airy', language: LANG, rate: 1 }); note.textContent = T.demo; return true; }
-      catch (e) { note.textContent = T.soundErr + ' (' + ((e && e.code) || 'error') + ') · ' + T.demo; return false; }
-    };
+    const say = async () => false; // no synthetic voice
 
     // ---- intro: big Elsa, spoken + typed ----
     const introEl = document.createElement('div');
@@ -221,7 +214,6 @@ FAKTEN:${KNOWLEDGE}`;
       talkStart();
       const words = T.intro.split(' ');
       let per = 55, voice = Promise.resolve();
-      if (!vid && soundOn && window.claude) { voice = say(T.intro); per = 300; }
       if (vid) {
         try { vid.currentTime = 0; vid.muted = !soundOn; await vid.play(); } catch { try { vid.muted = true; soundOn = false; paintSnd(); await vid.play(); } catch {} }
         const dur = isFinite(vid.duration) && vid.duration > 2 ? vid.duration : 18;
@@ -293,7 +285,6 @@ FAKTEN:${KNOWLEDGE}`;
         log.append(wrap);
       }
       log.scrollTop = log.scrollHeight;
-      if (soundOn && window.claude && !out.classList.contains('busy')) say(out.textContent);
       talkStop();
       panel.classList.remove('talking'); fab.classList.remove('talking');
       busy = false; sendBtn.disabled = false; input.focus();
