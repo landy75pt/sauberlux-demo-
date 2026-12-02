@@ -87,7 +87,7 @@ const REFS = [
   ['Drawart Studio', 'https://www.drawart.ch', 'drawart.svg'],
 ];
 const refCard = ([n, url, f], i) => {
-  const inner = `<span class="pcard__logo"><img src="${asset('img/refs/' + f)}" alt="${esc(n)}" loading="lazy"></span><span class="pcard__name">${n}</span>`;
+  const inner = `<span class="pcard__logo"><img src="${asset('img/refs/' + f)}" alt="${esc(n)}" loading="lazy"></span>`;
   return url ? `<a class="pcard rv" style="--d:${(i % 6) * 50}ms" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="pcard rv" style="--d:${(i % 6) * 50}ms">${inner}</div>`;
 };
 function refsSection(L) {
