@@ -1,12 +1,12 @@
 /* Elsa – virtual assistant (demo). Uses Claude through the claude.ai artifact runtime
-   (claude.use("sample")). Where that runtime is not available, Elsa stays hidden. */
+   (claude.use("sample")). Elsewhere she answers common questions offline. Intro is spoken with the browser voice. */
 (() => {
   const LANG = (document.documentElement.lang || 'de').slice(0, 2);
   const T = {
-    de: { open: 'Mit Elsa chatten', tip: 'Grüezi! Ich bin Elsa – kann ich Ihnen helfen?', title: 'Elsa', sub: 'Ihre Sauberlux-Assistentin', hello: 'Grüezi! Ich bin Elsa, die digitale Assistentin von Sauberlux. Wie kann ich Ihnen helfen?', ph: 'Ihre Frage an Elsa …', send: 'Senden', close: 'Schliessen', demo: 'Demo · Elsa kann sich irren. Verbindliche Auskünfte: 044 350 21 13', err: 'Entschuldigung, gerade klappt es nicht. Versuchen Sie es bitte gleich nochmals oder rufen Sie uns an: 044 350 21 13.', busy: 'Elsa schreibt …', chips: ['Was kostet eine Reinigung?', 'Kommt immer das gleiche Team?', 'Ich ziehe um – helfen Sie mir?', 'Was ist DEIA?'] },
-    fr: { open: 'Discuter avec Elsa', tip: 'Bonjour ! Je suis Elsa – puis-je vous aider ?', title: 'Elsa', sub: 'Votre assistante Sauberlux', hello: 'Bonjour ! Je suis Elsa, l’assistante numérique de Sauberlux. Comment puis-je vous aider ?', ph: 'Votre question pour Elsa …', send: 'Envoyer', close: 'Fermer', demo: 'Démo · Elsa peut se tromper. Informations fiables : 044 350 21 13', err: 'Désolée, cela ne fonctionne pas pour le moment. Réessayez dans un instant ou appelez-nous : 044 350 21 13.', busy: 'Elsa écrit …', chips: ['Combien coûte un nettoyage ?', 'Est-ce toujours la même équipe ?', 'Je déménage – pouvez-vous m’aider ?', 'Qu’est-ce que DEIA ?'] },
-    it: { open: 'Chatta con Elsa', tip: 'Buongiorno! Sono Elsa – posso aiutarvi?', title: 'Elsa', sub: 'La vostra assistente Sauberlux', hello: 'Buongiorno! Sono Elsa, l’assistente digitale di Sauberlux. Come posso aiutarvi?', ph: 'La vostra domanda per Elsa …', send: 'Invia', close: 'Chiudi', demo: 'Demo · Elsa può sbagliare. Informazioni vincolanti: 044 350 21 13', err: 'Mi dispiace, al momento non funziona. Riprovate tra poco o chiamateci: 044 350 21 13.', busy: 'Elsa sta scrivendo …', chips: ['Quanto costa una pulizia?', 'Viene sempre lo stesso team?', 'Trasloco – potete aiutarmi?', 'Che cos’è DEIA?'] },
-    en: { open: 'Chat with Elsa', tip: 'Hi! I’m Elsa – can I help you?', title: 'Elsa', sub: 'Your Sauberlux assistant', hello: 'Hello! I’m Elsa, Sauberlux’s digital assistant. How can I help you today?', ph: 'Ask Elsa a question …', send: 'Send', close: 'Close', demo: 'Demo · Elsa can make mistakes. For binding information call 044 350 21 13', err: 'Sorry, that didn’t work just now. Please try again in a moment or call us on 044 350 21 13.', busy: 'Elsa is typing …', chips: ['How much does a cleaning cost?', 'Is it always the same team?', 'I’m moving – can you help?', 'What is DEIA?'] },
+    de: { intro: "Hallo, ich bin Elsa – die digitale Assistentin von Sauberlux. Ich bin kein Mensch, aber ich kann Ihnen bei vielem helfen. Und wenn Ihr Anliegen etwas Besonderes ist, filtert unser Team im Hintergrund Ihre Anfrage, weiss genau, was Sie brauchen – und hilft Ihnen so schneller weiter.", sound: "Ton ein/aus", open: 'Mit Elsa chatten', tip: 'Grüezi! Ich bin Elsa – kann ich Ihnen helfen?', title: 'Elsa', sub: 'Ihre Sauberlux-Assistentin', hello: 'Grüezi! Ich bin Elsa, die digitale Assistentin von Sauberlux. Wie kann ich Ihnen helfen?', ph: 'Ihre Frage an Elsa …', send: 'Senden', close: 'Schliessen', demo: 'Demo · Elsa kann sich irren. Verbindliche Auskünfte: 044 350 21 13', err: 'Entschuldigung, gerade klappt es nicht. Versuchen Sie es bitte gleich nochmals oder rufen Sie uns an: 044 350 21 13.', busy: 'Elsa schreibt …', chips: ['Was kostet eine Reinigung?', 'Kommt immer das gleiche Team?', 'Ich ziehe um – helfen Sie mir?', 'Was ist DEIA?'] },
+    fr: { intro: "Bonjour, je suis Elsa – l’assistante numérique de Sauberlux. Je ne suis pas une personne, mais je peux vous aider pour beaucoup de choses. Et si votre demande est particulière, notre équipe en coulisses la trie, sait exactement ce dont vous avez besoin – et vous aide ainsi plus rapidement.", sound: "Son activé/désactivé", open: 'Discuter avec Elsa', tip: 'Bonjour ! Je suis Elsa – puis-je vous aider ?', title: 'Elsa', sub: 'Votre assistante Sauberlux', hello: 'Bonjour ! Je suis Elsa, l’assistante numérique de Sauberlux. Comment puis-je vous aider ?', ph: 'Votre question pour Elsa …', send: 'Envoyer', close: 'Fermer', demo: 'Démo · Elsa peut se tromper. Informations fiables : 044 350 21 13', err: 'Désolée, cela ne fonctionne pas pour le moment. Réessayez dans un instant ou appelez-nous : 044 350 21 13.', busy: 'Elsa écrit …', chips: ['Combien coûte un nettoyage ?', 'Est-ce toujours la même équipe ?', 'Je déménage – pouvez-vous m’aider ?', 'Qu’est-ce que DEIA ?'] },
+    it: { intro: "Buongiorno, sono Elsa – l’assistente digitale di Sauberlux. Non sono una persona, ma posso aiutarvi in molte cose. E se la vostra richiesta è particolare, il nostro team dietro le quinte la filtra, capisce esattamente di cosa avete bisogno – e vi aiuta più rapidamente.", sound: "Audio sì/no", open: 'Chatta con Elsa', tip: 'Buongiorno! Sono Elsa – posso aiutarvi?', title: 'Elsa', sub: 'La vostra assistente Sauberlux', hello: 'Buongiorno! Sono Elsa, l’assistente digitale di Sauberlux. Come posso aiutarvi?', ph: 'La vostra domanda per Elsa …', send: 'Invia', close: 'Chiudi', demo: 'Demo · Elsa può sbagliare. Informazioni vincolanti: 044 350 21 13', err: 'Mi dispiace, al momento non funziona. Riprovate tra poco o chiamateci: 044 350 21 13.', busy: 'Elsa sta scrivendo …', chips: ['Quanto costa una pulizia?', 'Viene sempre lo stesso team?', 'Trasloco – potete aiutarmi?', 'Che cos’è DEIA?'] },
+    en: { intro: "Hello, I’m Elsa – Sauberlux’s digital assistant. I’m not a human, but I can help you with a lot. And if your request is something special, our team behind the scenes filters it, knows exactly what you need – and gets you help faster.", sound: "Sound on/off", open: 'Chat with Elsa', tip: 'Hi! I’m Elsa – can I help you?', title: 'Elsa', sub: 'Your Sauberlux assistant', hello: 'Hello! I’m Elsa, Sauberlux’s digital assistant. How can I help you today?', ph: 'Ask Elsa a question …', send: 'Send', close: 'Close', demo: 'Demo · Elsa can make mistakes. For binding information call 044 350 21 13', err: 'Sorry, that didn’t work just now. Please try again in a moment or call us on 044 350 21 13.', busy: 'Elsa is typing …', chips: ['How much does a cleaning cost?', 'Is it always the same team?', 'I’m moving – can you help?', 'What is DEIA?'] },
   }[LANG] || null;
   if (!T) return;
 
@@ -52,6 +52,24 @@ FAKTEN:${KNOWLEDGE}`;
   const ME = document.currentScript && document.currentScript.src;
   const IMG = (sz) => ME ? new URL('../img/elsa-' + sz + '.webp', ME).href : '';
   const avatar = (sz = 160) => '<img class="elsa-av" src="' + IMG(sz) + '" alt="" width="' + sz + '" height="' + sz + '" decoding="async">';
+  // Talking face: layered frames, each clipped to its region (mouth / eyes / brows) so they combine.
+  const FR = ['base', 'brow', 'm0', 'm1', 'm2', 'blink'];
+  const frameUrl = (n) => ME ? new URL('../img/elsa-f-' + n + '.webp', ME).href : '';
+  const face = (cls) => '<div class="elsa-face ' + cls + '">' + FR.map((n) => '<img class="f-' + n + '" data-f="' + n + '" src="' + frameUrl(n) + '" alt="" decoding="async">').join('') + '</div>';
+  function animator(root) {
+    const im = {}; root.querySelectorAll('[data-f]').forEach((i) => { im[i.dataset.f] = i; });
+    let talking = false, tTalk = 0, tBrow = 0;
+    const mouth = (n) => ['m0', 'm1', 'm2'].forEach((k) => im[k].classList.toggle('on', k === n));
+    const blink = () => { im.blink.classList.add('on'); setTimeout(() => im.blink.classList.remove('on'), 140); };
+    (function loop() { setTimeout(() => { blink(); if (Math.random() < 0.18) setTimeout(blink, 300); loop(); }, 2300 + Math.random() * 3200); })();
+    const step = () => { if (!talking) return; const r = Math.random(); mouth(r < 0.36 ? 'm2' : r < 0.68 ? 'm1' : r < 0.84 ? 'm0' : null); tTalk = setTimeout(step, 80 + Math.random() * 100); };
+    const brow = () => { im.brow.classList.add('on'); setTimeout(() => im.brow.classList.remove('on'), 420 + Math.random() * 300); };
+    return {
+      start() { if (talking) return; talking = true; step(); tBrow = setInterval(() => { if (Math.random() < 0.55) brow(); }, 2000); setTimeout(brow, 250); },
+      stop() { talking = false; clearTimeout(tTalk); clearInterval(tBrow); mouth(null); im.brow.classList.remove('on'); },
+      word(w) { mouth(Math.random() < 0.6 ? 'm2' : 'm1'); if (/[!?]$/.test(w || '')) brow(); },
+    };
+  }
 
   const css = `
 .elsa-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:0;border-radius:999px;background:#fff;color:#04233a;font:650 15px/1 Manrope,system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(4,35,58,.4),0 0 0 1px rgba(13,27,38,.06);cursor:pointer;transform:translateY(120%);opacity:0;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s}
@@ -61,9 +79,17 @@ FAKTEN:${KNOWLEDGE}`;
 .elsa-panel{position:fixed;right:20px;bottom:20px;z-index:61;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#f7f6f2;border-radius:28px;box-shadow:0 40px 90px -20px rgba(4,35,58,.5),0 0 0 1px rgba(13,27,38,.06);overflow:hidden;transform-origin:100% 100%;transform:scale(.6) translateY(30px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .35s;font-family:Manrope,system-ui,sans-serif}
 .elsa-panel.open{transform:none;opacity:1;pointer-events:auto}
 .elsa-head{display:flex;align-items:center;gap:14px;padding:16px 16px 16px 18px;background:#04233a;color:#fff}
-.elsa-head .elsa-av{width:58px;height:58px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.elsa-face{position:relative;border-radius:50%;overflow:hidden;background:#d9f0fa;flex:none}
+.elsa-face img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+.elsa-face .f-base{position:relative;opacity:1}
+.elsa-face img.on{opacity:1}
+.elsa-face .f-m0,.elsa-face .f-m1,.elsa-face .f-m2{clip-path:inset(54% 28% 21% 30%)}
+.elsa-face .f-blink{clip-path:inset(33% 29% 47% 34%)}
+.elsa-face .f-brow{clip-path:inset(26% 21% 53% 27%)}
+.elsa-face--sm{width:58px;height:58px;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.elsa-face--xl{position:relative;z-index:1;width:100%;height:100%;box-shadow:0 0 0 5px #fff,0 24px 50px -18px rgba(4,35,58,.55);animation:elsaBreath 6s ease-in-out infinite}
 .elsa-head b{display:block;font:400 26px/1 'Instrument Serif',serif}.elsa-head small{opacity:.7;font-size:13px}
-.elsa-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.elsa-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
 .elsa-log{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .elsa-msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-wrap;animation:elsaIn .45s cubic-bezier(.22,1,.36,1)}
 .elsa-msg.bot{align-self:flex-start;background:#fff;color:#0d1b26;border-bottom-left-radius:6px;box-shadow:0 2px 10px rgba(4,35,58,.06)}
@@ -83,11 +109,21 @@ FAKTEN:${KNOWLEDGE}`;
 @keyframes elsaIn{from{opacity:0;transform:translateY(8px)}}
 .elsa-launch{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:6px 22px 6px 6px;border:0;border-radius:999px;background:#fff;color:#04233a;font:650 16px Manrope,sans-serif;cursor:pointer}
 .elsa-launch .elsa-av{width:48px;height:48px;border-radius:50%}
+.elsa-intro{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 4px 6px;animation:elsaIn .6s cubic-bezier(.22,1,.36,1)}
+.elsa-intro__av{position:relative;width:min(250px,64vw);aspect-ratio:1;margin-top:6px}
+.elsa-intro .ring{position:absolute;inset:0;border-radius:50%;border:2px solid #2ba8e0;opacity:0}
+.elsa-intro.talking .ring{animation:elsaRing 1.8s ease-out infinite}.elsa-intro.talking .ring.r2{animation-delay:.9s}
+.elsa-intro.talking .elsa-face--xl{animation:elsaNod 2.4s ease-in-out infinite}
+.elsa-intro__name{margin:0;font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0971b5}
+.elsa-intro__txt{margin:0;min-height:7.5em;padding:14px 16px;border-radius:18px;background:#fff;color:#0d1b26;font-size:15px;line-height:1.55;box-shadow:0 2px 10px rgba(4,35,58,.06)}
+@keyframes elsaRing{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.32);opacity:0}}
+@keyframes elsaBreath{50%{transform:scale(1.025)}}
+.elsa-snd{margin-left:auto}.elsa-snd+.elsa-close{margin-left:6px}.elsa-snd svg{display:block;margin:auto}
 .elsa-tip{position:fixed;right:20px;bottom:92px;z-index:60;max-width:250px;padding:12px 16px;border:0;border-radius:18px 18px 4px 18px;background:#fff;color:#0d1b26;font:600 14px/1.4 Manrope,system-ui,sans-serif;text-align:left;box-shadow:0 18px 40px -14px rgba(4,35,58,.45),0 0 0 1px rgba(13,27,38,.06);cursor:pointer;opacity:0;transform:translateY(10px) scale(.95);transform-origin:100% 100%;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}.elsa-tip.on{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:600px){.elsa-tip{right:14px;bottom:84px}.elsa-panel{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}.elsa-fab{right:14px;bottom:14px}.elsa-fab span.lbl{display:none}.elsa-fab{padding:6px}}
 .elsa-av{display:block;object-fit:cover;background:#d9f0fa}
-.talking .elsa-head .elsa-av,.talking.elsa-fab .elsa-av{animation:elsaNod 1.4s ease-in-out infinite,elsaPulse 1.4s ease-out infinite}
-@keyframes elsaNod{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-3deg) translateY(-1px)}60%{transform:rotate(2deg) translateY(1px)}}
+.talking .elsa-head .elsa-face,.talking.elsa-fab .elsa-av{animation:elsaPulse 1.4s ease-out infinite}
+@keyframes elsaNod{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-1.6deg) translateY(-1px)}60%{transform:rotate(1.2deg) translateY(1px)}}
 @keyframes elsaPulse{0%{box-shadow:0 0 0 0 rgba(43,168,224,.7)}100%{box-shadow:0 0 0 14px rgba(43,168,224,0)}}
 @media (prefers-reduced-motion:reduce){.elsa-av{animation:none!important}}`;
 
@@ -176,12 +212,12 @@ FAKTEN:${KNOWLEDGE}`;
     fab.querySelector('.lbl').textContent = T.open;
     const panel = document.createElement('section');
     panel.className = 'elsa-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', T.title);
-    panel.innerHTML = `<header class="elsa-head">${avatar(160)}<div><b></b><small></small></div><button class="elsa-x" type="button">×</button></header>
+    panel.innerHTML = `<header class="elsa-head">${face('elsa-face--sm')}<div><b></b><small></small></div><button class="elsa-x elsa-snd" type="button"></button><button class="elsa-x elsa-close" type="button">×</button></header>
       <div class="elsa-log" aria-live="polite"></div><div class="elsa-chips"></div>
       <form class="elsa-form"><input autocomplete="off" maxlength="600"><button type="submit">↑</button></form><p class="elsa-note"></p>`;
     panel.querySelector('b').textContent = T.title;
     panel.querySelector('small').textContent = T.sub;
-    panel.querySelector('.elsa-x').setAttribute('aria-label', T.close);
+    panel.querySelector('.elsa-close').setAttribute('aria-label', T.close);
     panel.querySelector('.elsa-note').textContent = T.demo;
     const input = panel.querySelector('input'); input.placeholder = T.ph; input.setAttribute('aria-label', T.ph);
     const sendBtn = panel.querySelector('.elsa-form button'); sendBtn.setAttribute('aria-label', T.send);
@@ -199,13 +235,73 @@ FAKTEN:${KNOWLEDGE}`;
 
     const history = [];
     const bubble = (who, text) => { const d = document.createElement('div'); d.className = 'elsa-msg ' + who; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; };
-    bubble('bot', T.hello);
+    // ---- voice (browser speech synthesis) ----
+    const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    let soundOn = true; try { soundOn = localStorage.getItem('elsa-sound') !== '0'; } catch {}
+    const SPK_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    const SPK_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>';
+    const sndBtn = panel.querySelector('.elsa-snd');
+    const paintSnd = () => { sndBtn.innerHTML = soundOn ? SPK_ON : SPK_OFF; sndBtn.setAttribute('aria-label', T.sound); sndBtn.setAttribute('aria-pressed', String(soundOn)); };
+    if (!synth) sndBtn.hidden = true; paintSnd();
+    sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('elsa-sound', soundOn ? '1' : '0'); } catch {} if (!soundOn && synth) synth.cancel(); paintSnd(); };
+    const LOC = { de: ['de-CH', 'de-DE', 'de'], fr: ['fr-CH', 'fr-FR', 'fr'], it: ['it-CH', 'it-IT', 'it'], en: ['en-GB', 'en-US', 'en'] }[LANG];
+    const FEM = /female|frau|anna|marlene|petra|helena|katja|vicki|amelie|audrey|marie|julie|alice|amelie|elsa|federica|paola|serena|samantha|karen|kate|susan|zira|hazel|sonia|libby/i;
+    const pickVoice = () => {
+      const vs = synth ? synth.getVoices() : [];
+      for (const loc of LOC) {
+        const c = vs.filter((v) => (v.lang || '').replace('_', '-').toLowerCase().startsWith(loc.toLowerCase()));
+        if (c.length) return c.find((v) => FEM.test(v.name)) || c[0];
+      }
+      return null;
+    };
+    if (synth) { synth.getVoices(); synth.onvoiceschanged = () => synth.getVoices(); }
+    const speak = (text) => new Promise((done) => {
+      if (!synth || !soundOn) return done(false);
+      try {
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(text.replace(/–/g, ','));
+        const v = pickVoice(); if (v) u.voice = v;
+        u.lang = v ? v.lang : LOC[0]; u.rate = 1; u.pitch = 1.05;
+        u.onboundary = (e) => { if (e.name === 'word' || e.name === undefined) talkWord(text.slice(e.charIndex, e.charIndex + (e.charLength || 12)).trim()); };
+        u.onstart = () => talkStart();
+        u.onend = () => { talkStop(); done(true); }; u.onerror = () => { talkStop(); done(false); };
+        synth.speak(u);
+      } catch { done(false); }
+    });
+    const stopVoice = () => { try { synth && synth.cancel(); } catch {} };
+
+    // ---- intro: big Elsa, spoken + typed ----
+    const introEl = document.createElement('div');
+    introEl.className = 'elsa-intro';
+    introEl.innerHTML = '<div class="elsa-intro__av"><span class="ring"></span><span class="ring r2"></span>' + face('elsa-face--xl') + '</div><p class="elsa-intro__name"></p><p class="elsa-intro__txt"></p>';
+    introEl.querySelector('.elsa-intro__name').textContent = T.title + ' · ' + T.sub;
+    const introTxt = introEl.querySelector('.elsa-intro__txt');
+    log.append(introEl);
+    const faces = [animator(panel.querySelector('.elsa-face--sm')), animator(introEl.querySelector('.elsa-face--xl'))];
+    const talkStart = () => faces.forEach((f) => f.start());
+    const talkStop = () => faces.forEach((f) => f.stop());
+    const talkWord = (w) => faces.forEach((f) => f.word(w));
+    chips.hidden = true;
+    let introDone = false; try { introDone = sessionStorage.getItem('elsa-intro') === '1'; } catch {}
+    if (introDone) { introTxt.textContent = T.intro; chips.hidden = false; }
+    async function playIntro() {
+      if (introDone) return; introDone = true; try { sessionStorage.setItem('elsa-intro', '1'); } catch {}
+      introEl.classList.add('talking'); panel.classList.add('talking');
+      talkStart();
+      const words = T.intro.split(' '); const voice = speak(T.intro);
+      const per = soundOn && synth ? 300 : 55;
+      for (let i = 0; i < words.length; i++) { if (!panel.classList.contains('open')) break; introTxt.textContent += (i ? ' ' : '') + words[i]; await new Promise((r) => setTimeout(r, per)); }
+      introTxt.textContent = T.intro;
+      chips.hidden = false;
+      await Promise.race([voice, new Promise((r) => setTimeout(r, 4000))]);
+      talkStop(); introEl.classList.remove('talking'); panel.classList.remove('talking');
+    }
     T.chips.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => ask(c); chips.append(b); });
 
-    const open = () => { tip.classList.remove('on'); try { sessionStorage.setItem('elsa-tip', '1'); } catch {} panel.classList.add('open'); fab.style.visibility = 'hidden'; setTimeout(() => input.focus(), 300); };
-    const close = () => { panel.classList.remove('open'); fab.style.visibility = ''; };
+    const open = () => { tip.classList.remove('on'); try { sessionStorage.setItem('elsa-tip', '1'); } catch {} panel.classList.add('open'); fab.style.visibility = 'hidden'; setTimeout(() => { playIntro(); }, 450); };
+    const close = () => { stopVoice(); talkStop(); introEl.classList.remove('talking'); panel.classList.remove('open'); fab.style.visibility = ''; };
     fab.onclick = open;
-    panel.querySelector('.elsa-x').onclick = close;
+    panel.querySelector('.elsa-close').onclick = close;
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) close(); });
     document.querySelectorAll('[data-elsa-open]').forEach((b) => {
       b.innerHTML = avatar() + '<span></span>'; b.querySelector('span').textContent = T.open;
@@ -215,12 +311,14 @@ FAKTEN:${KNOWLEDGE}`;
     let busy = false, ctrl = null;
     async function ask(q) {
       q = String(q || '').trim(); if (!q || busy) return;
+      stopVoice(); introEl.classList.remove('talking');
       busy = true; sendBtn.disabled = true; chips.hidden = true; input.value = '';
       bubble('me', q);
       history.push({ role: 'user', content: q });
       const out = bubble('bot busy', T.busy);
       const links = [];
       panel.classList.add('talking'); fab.classList.add('talking');
+      talkStart();
       if (!sample) {
         const r = offline(q);
         await new Promise((res) => setTimeout(res, 500));
@@ -257,6 +355,8 @@ FAKTEN:${KNOWLEDGE}`;
         log.append(wrap);
       }
       log.scrollTop = log.scrollHeight;
+      if (soundOn && out.textContent && !out.classList.contains('busy')) await Promise.race([speak(out.textContent), new Promise((r) => setTimeout(r, 15000))]);
+      talkStop();
       panel.classList.remove('talking'); fab.classList.remove('talking');
       busy = false; sendBtn.disabled = false; input.focus();
     }
