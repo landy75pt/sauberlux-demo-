@@ -131,7 +131,7 @@ FAKTEN:${KNOWLEDGE}`;
     const t = String(q).toLowerCase().normalize('NFC');
     let best = null, score = 0;
     for (const tp of KB.topics) {
-      const ks = [...((tp.k && tp.k[LANG]) || []), ...(LANG !== 'de' ? ((tp.k && tp.k.de) || []) : [])];
+      const ks = (tp.k && (tp.k[LANG] || tp.k.de)) || [];
       let sc = 0; for (const k of ks) if (k && t.includes(k)) sc += k.length > 4 ? 2 : 1;
       if (sc > score) { score = sc; best = tp; }
     }
