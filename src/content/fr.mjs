@@ -287,6 +287,22 @@ export default {
     price: 'Prix TVA incluse',
   },
 
+  my: {
+    title: 'My Sauberlux – Prototype',
+    desc: 'Prototype cliquable de l’app « My Sauberlux » : les clients réguliers consultent leurs nettoyages, les nouveaux clients réservent un premier nettoyage.',
+    pageEyebrow: 'Prototype · My Sauberlux', pageTitle: 'Découvrez <em>My Sauberlux</em> en action.',
+    pageLead: 'Essayez les deux parcours : en tant que cliente ou client régulier – ou en tant que nouveau client avec une première réservation. Tout est une démo, rien n’est enregistré.',
+    demo: 'Démo · Rien n’est réservé ni enregistré.',
+    start: { hello: 'Bonjour !', lead: 'Ravis de vous voir. Comment pouvons-nous vous aider ?', existing: 'Je suis déjà client', existingSub: 'Voir mes rendez-vous, annuler, signaler une absence', fresh: 'Réserver un nettoyage', freshSub: 'Planifier un premier nettoyage en quelques étapes' },
+    login: { title: 'Connexion', lead: 'Saisissez l’adresse e-mail enregistrée chez nous. Vous recevrez un lien – sans mot de passe.', email: 'Adresse e-mail', send: 'Envoyer le lien', sent: 'Nous vous avons envoyé un lien. Ouvrez-le sur cet appareil.', demoOpen: 'Démo : ouvrir directement', back: 'Retour' },
+    home: { hi: 'Bonjour, {name}', next: 'Prochain nettoyage', approx: '* heure prévue', team: 'Votre équipe', plan: 'Planning', cancel: 'Annuler', away: 'Absence', access: 'Accès', elsa: 'Demander à Elsa', planTitle: 'Votre planning – 2 prochains mois', logout: 'Se déconnecter' },
+    cancel: { title: 'Annuler un nettoyage', choose: 'Quel nettoyage souhaitez-vous annuler ?', reason: 'Motif', reasons: ['Je suis empêché', 'Maladie', 'Autre motif'], free: 'Gratuit – plus de 48 heures à l’avance.', late: 'Moins de 48 heures avant : 50 % du nettoyage, au minimum CHF 50. La première annulation tardive est gratuite, une seule fois.', confirm: 'Confirmer l’annulation', done: 'Le nettoyage est annulé. Votre équipe est informée.', cancelled: 'annulé' },
+    away: { title: 'Signaler une absence', lead: 'Vous partez en vacances ou vous absentez plus longtemps ? Tous les nettoyages de cette période seront annulés.', from: 'Du', to: 'Au', confirm: 'Signaler l’absence', done: '{n} nettoyages sont annulés sur cette période.' },
+    access: { title: 'Accès au logement', lead: 'Comment votre équipe accède-t-elle au logement ?', kinds: ['Clé chez Sauberlux', 'Je suis à la maison', 'Boîte à clés / code', 'Autre'], note: 'Remarque pour l’équipe (facultatif)', save: 'Enregistrer', done: 'Enregistré. Votre équipe verra la remarque avant la prochaine intervention.' },
+    book: { title: 'Nouveau nettoyage', s1: 'Votre code postal', plzOk: 'Nous intervenons à {plz}.', plzNo: 'Nous ne desservons pas encore cette région en ligne – appelez-nous : 044 350 21 13.', s2: 'Que pouvons-nous faire pour vous ?', s3: 'Combien de temps ?', hours: 'heures', s4: 'Quand ?', s5: 'Vos coordonnées', name: 'Prénom et nom', email: 'E-mail', phone: 'Téléphone', address: 'Rue et n°', summary: 'Récapitulatif', total: 'Total', example: 'Prix indicatif CHF 38/h', next: 'Continuer', send: 'Envoyer la demande', done: 'Merci ! Nous avons bien reçu votre demande. Nous confirmons le rendez-vous par e-mail et SMS – vous le retrouverez ensuite ici dans My Sauberlux.', again: 'Retour à l’accueil' },
+    back: 'Retour', close: 'Fermer',
+  },
+
   appPage: {
     tryProto: "Essayer le prototype",
     title: 'App « My Sauberlux » – Bientôt disponible',

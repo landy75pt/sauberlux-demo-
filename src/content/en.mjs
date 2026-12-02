@@ -287,6 +287,22 @@ export default {
     price: 'Price incl. VAT',
   },
 
+  my: {
+    title: 'My Sauberlux – Prototype',
+    desc: 'Clickable prototype of the “My Sauberlux” app: regular customers see their cleanings, new customers book a first cleaning.',
+    pageEyebrow: 'Prototype · My Sauberlux', pageTitle: 'This is how <em>My Sauberlux</em> feels.',
+    pageLead: 'Try both journeys: as a regular customer – or as a new customer making a first booking. It’s all a demo; nothing is saved.',
+    demo: 'Demo · Nothing is booked or saved.',
+    start: { hello: 'Hello!', lead: 'Lovely to see you. How can we help?', existing: 'I’m already a customer', existingSub: 'View appointments, cancel, report absences', fresh: 'Book a new cleaning', freshSub: 'Plan your first cleaning in a few steps' },
+    login: { title: 'Sign in', lead: 'Enter the email address we have on file. You’ll receive a link – no password needed.', email: 'Email address', send: 'Send link', sent: 'We’ve sent you a link. Open it on this device.', demoOpen: 'Demo: open directly', back: 'Back' },
+    home: { hi: 'Hello, {name}', next: 'Next cleaning', approx: '* scheduled time', team: 'Your team', plan: 'Plan', cancel: 'Cancel', away: 'Away', access: 'Access', elsa: 'Ask Elsa', planTitle: 'Your plan – next 2 months', logout: 'Sign out' },
+    cancel: { title: 'Cancel a cleaning', choose: 'Which cleaning would you like to cancel?', reason: 'Reason', reasons: ['I’m unavailable', 'Illness', 'Other reason'], free: 'Free of charge – more than 48 hours in advance.', late: 'Less than 48 hours before: 50 % of the cleaning, at least CHF 50. Your first late cancellation is free, once.', confirm: 'Confirm cancellation', done: 'The cleaning has been cancelled. Your team has been informed.', cancelled: 'cancelled' },
+    away: { title: 'Report an absence', lead: 'Going on holiday or away for longer? All cleanings during this period will be cancelled.', from: 'From', to: 'To', confirm: 'Report absence', done: '{n} cleanings during this period have been cancelled.' },
+    access: { title: 'Access to your home', lead: 'How does your team get into your home?', kinds: ['Key held by Sauberlux', 'I’m at home', 'Key safe / code', 'Other'], note: 'Note for the team (optional)', save: 'Save', done: 'Saved. Your team will see the note before the next visit.' },
+    book: { title: 'New cleaning', s1: 'Your postcode', plzOk: 'We operate in {plz}.', plzNo: 'We don’t serve this area online yet – give us a call: 044 350 21 13.', s2: 'What can we do for you?', s3: 'How long?', hours: 'hours', s4: 'When?', s5: 'Your details', name: 'First and last name', email: 'Email', phone: 'Phone', address: 'Street and no.', summary: 'Summary', total: 'Total', example: 'Example price CHF 38/h', next: 'Next', send: 'Send request', done: 'Thank you! We’ve received your request. We’ll confirm the appointment by email and text message – after that, you’ll find it here in My Sauberlux.', again: 'Back to start' },
+    back: 'Back', close: 'Close',
+  },
+
   appPage: {
     tryProto: "Try the prototype",
     title: '“My Sauberlux” app – Coming soon',
