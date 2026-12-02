@@ -17,6 +17,7 @@ export default {
       services: 'Prestations', company: 'Entreprise', more: 'Découvrir', legal: 'Mentions légales',
       rights: 'Tous droits réservés.',
       demo: 'Version de démonstration – ce n’est pas le site officiel. Contenus, prix et fonctionnalités sont des ébauches.',
+      app: { t: 'App My Sauberlux', d: 'Bientôt sur iPhone et Android' },
       insured: 'Assurance responsabilité civile',
     },
     lang: 'Langue',
@@ -303,6 +304,7 @@ export default {
       elsa: 'Elsa', elsaMsg: 'Avec plaisir ! J’ai noté le four pour jeudi. Puis-je faire autre chose pour vous ?',
       remind: 'Votre équipe arrive demain à 08:00. Tout est prêt ?', pay: 'Payé avec TWINT', amount: 'CHF 114.00',
     },
+    download: { eyebrow: 'Téléchargement', title: 'Télécharger l’app <em>My Sauberlux</em>.', text: 'Bientôt gratuite sur iPhone et Android. Nos clientes et clients reçoivent leur accès directement de notre part.', name: 'My Sauberlux', by: 'Sauberlux GmbH · Gratuit' },
     store: { apple: 'App Store', google: 'Google Play', pre: 'Bientôt sur', preG: 'Bientôt sur' },
   },
 

@@ -591,6 +591,28 @@ body.menu-open .hdr__cta { opacity: 0; pointer-events: none; }
 .store > span { display: flex; flex-direction: column; font-size: 19px; font-weight: 650; line-height: 1.1; }
 .store small { font-size: 11px; font-weight: 500; opacity: .8; }
 .store em { position: absolute; top: -10px; right: -8px; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--sky); color: var(--navy); padding: 4px 8px; border-radius: 999px; }
+.appicon { display: block; border-radius: 22.5%; box-shadow: 0 10px 30px -8px rgba(2, 26, 44, .45); flex: none; }
+.appid { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+.appid strong { display: block; font-size: 20px; font-weight: 700; color: #fff; }
+.appid span { font-size: 14px; color: rgba(255, 255, 255, .65); }
+.stores--sm { margin-top: 22px; gap: 10px; }
+.stores--sm .store { height: 48px; padding: 0 16px 0 12px; border-radius: 12px; gap: 9px; }
+.stores--sm .store .ico { width: 22px; height: 22px; }
+.stores--sm .store > span { font-size: 15px; }
+.stores--sm .store small { font-size: 9.5px; }
+.stores--sm .store em { font-size: 9px; padding: 3px 6px; top: -8px; }
+a.store { transition: transform .4s var(--ease); } a.store:hover { transform: translateY(-2px); }
+.duo__appicon { margin-bottom: 22px; }
+.ftr__app { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.ftr__app strong { display: block; color: #fff; font-size: 15px; }
+.ftr__app small { font-size: 13px; }
+.ftr .stores--sm { margin-top: 16px; }
+.dl { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; padding: clamp(36px, 5vw, 72px); border-radius: var(--r-lg); background: linear-gradient(135deg, #fff, #e8f5fc); box-shadow: var(--shadow); }
+.dl__icon .appicon { width: clamp(120px, 16vw, 200px); height: auto; border-radius: 22.5%; box-shadow: 0 30px 60px -20px rgba(4, 35, 58, .55); transform: rotate(-6deg); transition: transform 1s var(--ease); }
+.dl:hover .dl__icon .appicon { transform: rotate(0) scale(1.03); }
+.dl__txt p { color: var(--ink-2); margin-top: 16px; max-width: 52ch; }
+.dl .store { background: #000; }
+@media (max-width: 700px) { .dl { grid-template-columns: 1fr; text-align: left; } }
 .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feat__item { padding: clamp(28px, 3vw, 40px); border-radius: var(--r); background: #fff; box-shadow: var(--shadow); }
 .feat__item .h4 { margin-bottom: 10px; } .feat__item p { color: var(--ink-2); font-size: 16px; }

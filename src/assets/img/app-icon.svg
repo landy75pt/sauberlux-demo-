@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="My Sauberlux">
+  <defs>
+    <linearGradient id="ai-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1188d1"/>
+      <stop offset=".55" stop-color="#0971b5"/>
+      <stop offset="1" stop-color="#04335a"/>
+    </linearGradient>
+    <radialGradient id="ai-glow" cx=".28" cy=".18" r=".7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ai-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4f1fd"/>
+      <stop offset="1" stop-color="#8fd8f8"/>
+    </linearGradient>
+    <filter id="ai-sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#021a2c" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#ai-bg)"/>
+  <rect width="1024" height="1024" rx="230" fill="url(#ai-glow)"/>
+  <!-- Sauberlux mark -->
+  <g transform="translate(145 320) scale(4.6)" filter="url(#ai-sh)">
+    <polygon fill="#ffffff" points="89.53 75.56 70.46 94.34 44.76 69.02 19.05 94.34 0 75.56 25.7 50.23 44.76 31.45 63.82 50.23 89.53 75.56"/>
+    <polygon fill="url(#ai-sky)" points="159.53 44.11 140.46 62.9 114.76 37.57 89.05 62.9 70 44.11 95.71 18.78 114.76 0 133.82 18.78 159.53 44.11"/>
+  </g>
+  <!-- sparkle: clean -->
+  <path fill="#ffffff" d="M812 196c7 47 31 71 78 78-47 7-71 31-78 78-7-47-31-71-78-78 47-7 71-31 78-78Z"/>
+  <path fill="#ffffff" opacity=".7" d="M730 330c3 20 13 30 33 33-20 3-30 13-33 33-3-20-13-30-33-33 20-3 30-13 33-33Z"/>
+</svg>

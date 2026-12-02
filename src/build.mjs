@@ -114,6 +114,8 @@ function footer(L) {
         <a class="ftr__logo" href="${href(L)}">${logoSvg}</a>
         <p>${f.claim}</p>
         <p class="ftr__badge">${icon('shield')} ${f.insured}</p>
+        <a class="ftr__app" href="${href(L, 'app')}">${appIcon(48)}<span><strong>${f.app.t}</strong><small>${f.app.d}</small></span></a>
+        ${storeBadges(L, { cls: 'stores--sm' })}
       </div>
       ${col(f.services, [['unterhaltsreinigung', n.maintenance], ['reinigungsdienst', n.oneoff], ['facility-management', n.fm], ['buchen', n.book]])}
       ${col(f.company, [['unternehmen', n.company], ['team', n.team], ['offene-stellen', n.jobs], ['kontakt', n.contact]])}
@@ -179,6 +181,7 @@ ${alts}
 <link rel="stylesheet" href="${asset('css/main.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="${asset('js/main.js')}" defer></script>
+<script src="${asset('js/elsa.js')}" defer></script>
 ${ld}
 </head>
 <body class="p-${slug || 'home'}">
@@ -323,7 +326,7 @@ function home(L) {
 <section class="sec duo">
   <div class="wrap duo__grid">
     <a class="duo__card duo__card--app rv" href="${href(L, 'app')}">
-      <div class="duo__txt">${eyebrow(H.app.eyebrow)}<h2 class="h3">${H.app.title}</h2><p>${H.app.text}</p><span class="link">${H.app.cta}${icon('arrow')}</span></div>
+      <div class="duo__txt">${appIcon(64, 'duo__appicon')}${eyebrow(H.app.eyebrow)}<h2 class="h3">${H.app.title}</h2><p>${H.app.text}</p>${storeBadges(L, { link: false, cls: 'stores--sm' })}</div>
       <div class="duo__visual">${phoneMock(L, 'mini')}</div>
     </a>
     <a class="duo__card duo__card--shop rv" style="--d:100ms" href="${href(L, 'shop')}">
@@ -603,9 +606,22 @@ function shop(L) {
   });
 }
 
+// App-Store-/Google-Play-Knöpfe. Solange die App nicht live ist: «bald verfügbar», Link auf die App-Seite.
+// Sobald live: STORE_URLS ausfüllen, dann zeigen die Knöpfe direkt in die Stores.
+const STORE_URLS = { apple: '', google: '' };
+function storeBadges(L, { link = true, cls = '' } = {}) {
+  const A = L.appPage;
+  return `<div class="stores ${cls}">${['apple', 'google'].map((k) => {
+    const live = !!STORE_URLS[k];
+    const inner = `${icon(k === 'apple' ? 'apple' : 'play')}<span><small>${k === 'apple' ? A.store.pre : A.store.preG}</small>${A.store[k]}</span>${live ? '' : `<em>${L.common.soon}</em>`}`;
+    if (live) return `<a class="store" href="${STORE_URLS[k]}" target="_blank" rel="noopener">${inner}</a>`;
+    return link ? `<a class="store" href="${href(L, 'app')}#download">${inner}</a>` : `<span class="store">${inner}</span>`;
+  }).join('')}</div>`;
+}
+const appIcon = (size = 64, cls = '') => `<img class="appicon ${cls}" src="${asset('img/app-icon.svg')}" alt="My Sauberlux App-Icon" width="${size}" height="${size}" loading="lazy">`;
+
 function appPage(L) {
   const A = L.appPage;
-  const badge = (k) => `<span class="store">${icon(k === 'apple' ? 'apple' : 'play')}<span><small>${k === 'apple' ? A.store.pre : A.store.preG}</small>${A.store[k]}</span><em>${L.common.soon}</em></span>`;
   const m = A.mock;
   return page(L, 'app', {
     title: A.title, desc: A.desc, dark: true,
@@ -613,10 +629,12 @@ function appPage(L) {
 <section class="ahero">
   <div class="wrap ahero__in">
     <div class="ahero__txt">
+      <div class="appid rv">${appIcon(72)}<div><strong>${A.download.name}</strong><span>${A.download.by}</span></div></div>
       ${eyebrow(A.eyebrow).replace('eyebrow', 'eyebrow eyebrow--light')}
       <h1 class="h1 split">${A.h1}</h1>
       <p class="lead rv">${A.lead}</p>
-      <div class="stores rv">${badge('apple')}${badge('google')}</div>
+      <div class="rv">${storeBadges(L, { link: false })}</div>
+      <button class="elsa-launch" type="button" data-elsa-open hidden></button>
     </div>
     <div class="ahero__phones">
       ${phoneMock(L)}
@@ -628,6 +646,10 @@ function appPage(L) {
 <section class="sec"><div class="wrap">
   <div class="feat">${A.features.map((f, i) => `<article class="feat__item rv" style="--d:${(i % 3) * 80}ms"><span class="why__ico">${icon(f.i)}</span><h2 class="h4">${f.t}</h2><p>${f.d}</p></article>`).join('')}</div>
 </div></section>
+<section class="sec sec--tight" id="download"><div class="wrap"><div class="dl rv">
+  <div class="dl__icon">${appIcon(180)}</div>
+  <div class="dl__txt">${eyebrow(A.download.eyebrow)}<h2 class="h2">${A.download.title}</h2><p>${A.download.text}</p>${storeBadges(L, { link: false })}</div>
+</div></div></section>
 ${contactBand(L)}`,
   });
 }

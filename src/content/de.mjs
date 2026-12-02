@@ -17,6 +17,7 @@ export default {
       services: 'Dienstleistungen', company: 'Unternehmen', more: 'Entdecken', legal: 'Rechtliches',
       rights: 'Alle Rechte vorbehalten.',
       demo: 'Demo-Version – nicht die offizielle Website. Inhalte, Preise und Funktionen sind Entwürfe.',
+      app: { t: 'App My Sauberlux', d: 'Bald für iPhone und Android' },
       insured: 'Haftpflichtversichert',
     },
     lang: 'Sprache',
@@ -303,6 +304,7 @@ export default {
       elsa: 'Elsa', elsaMsg: 'Gerne! Ich habe den Backofen für Donnerstag notiert. Möchten Sie sonst noch etwas?',
       remind: 'Morgen 08:00 kommt Ihr Team. Alles bereit?', pay: 'Bezahlt mit TWINT', amount: 'CHF 114.00',
     },
+    download: { eyebrow: 'Download', title: 'Die App <em>My Sauberlux</em> herunterladen.', text: 'Bald kostenlos für iPhone und Android. Bestehende Kundinnen und Kunden erhalten ihren Zugang direkt von uns.', name: 'My Sauberlux', by: 'Sauberlux GmbH · Gratis' },
     store: { apple: 'App Store', google: 'Google Play', pre: 'Bald im' , preG: 'Bald bei' },
   },
 
