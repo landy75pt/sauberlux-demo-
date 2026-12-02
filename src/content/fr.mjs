@@ -288,6 +288,7 @@ export default {
   },
 
   appPage: {
+    tryProto: "Essayer le prototype",
     title: 'App « My Sauberlux » – Bientôt disponible',
     desc: 'L’app « My Sauberlux » : planning de nettoyage des 2 prochains mois, demandes spéciales, assistante Elsa par écrit ou à la voix, rappels et paiement par carte ou TWINT.',
     eyebrow: 'My Sauberlux · Bientôt disponible', h1: 'Votre intérieur. <em>Sous contrôle.</em>',

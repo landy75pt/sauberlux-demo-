@@ -27,7 +27,7 @@ const COMPANY = {
 };
 
 // ---------- helpers ----------
-const PAGES = ['', 'dienstleistungen', 'unterhaltsreinigung', 'reinigungsdienst', 'facility-management', 'unternehmen', 'team', 'offene-stellen', 'kontakt', 'buchen', 'shop', 'app', 'impressum', 'datenschutz'];
+const PAGES = ['', 'dienstleistungen', 'unterhaltsreinigung', 'reinigungsdienst', 'facility-management', 'unternehmen', 'team', 'offene-stellen', 'kontakt', 'buchen', 'shop', 'app', 'my', 'impressum', 'datenschutz'];
 const prefix = (L) => (L.lang === 'de' ? '' : `${L.lang}/`);
 const href = (L, slug = '') => { const [sl, hash] = slug.split('#'); return BASE + prefix(L) + (sl ? `${sl}/` : '') + (hash ? '#' + hash : ''); };
 const abs = (L, slug = '') => SITE + '/' + prefix(L) + (slug ? `${slug}/` : '');
@@ -652,6 +652,41 @@ function storeBadges(L, { link = true, cls = '' } = {}) {
 }
 const appIcon = (size = 64, cls = '') => `<img class="appicon ${cls}" src="${asset('img/app-icon.svg')}" alt="My Sauberlux App-Icon" width="${size}" height="${size}" loading="lazy">`;
 
+// My Sauberlux – klickbarer Prototyp (Startseite: Stammkunde / Neue Buchung)
+function myProto(L) {
+  const M = L.my || de.my; // fallback until translated
+  const svg = (inner) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  const cfg = {
+    t: M, types: L.book.types, weekdays: L.book.weekdays, locale: L.locale, rate: 38,
+    team: [{ n: 'Gabriela', img: asset('img/team-gabriela-480.webp') }, { n: 'Sandra', img: asset('img/team-sandra-480.webp') }],
+    elsa: asset('img/elsa-160.webp'), logo: logoSvg, mark: MARK,
+    icons: {
+      back: svg('<path d="M15 18l-6-6 6-6"/>'), arrow: svg('<path d="M9 6l6 6-6 6"/>'), user: icon('users'), plus: icon('plus'),
+      cal: icon('calendar'), x: svg('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'), sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+      key: icon('key'), check: svg('<circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/>'),
+    },
+  };
+  return page(L, 'my', {
+    title: M.title, desc: M.desc,
+    body: `
+<section class="myp">
+  <div class="wrap myp__in">
+    <div class="myp__txt">
+      ${eyebrow(M.pageEyebrow)}
+      <h1 class="h1 split">${M.pageTitle}</h1>
+      <p class="lead rv">${M.pageLead}</p>
+      <ul class="myp__list rv">
+        <li>${icon('users')}<span><strong>${M.start.existing}</strong>${M.start.existingSub}</span></li>
+        <li>${icon('plus')}<span><strong>${M.start.fresh}</strong>${M.start.freshSub}</span></li>
+      </ul>
+    </div>
+    <div class="myp__phone"><div class="myp__frame"><div class="myp__notch"></div><div class="mya" data-mya='${esc(JSON.stringify(cfg))}'></div></div></div>
+  </div>
+</section>
+<script src="${asset('js/my.js')}" defer></script>`,
+  });
+}
+
 function appPage(L) {
   const A = L.appPage;
   const m = A.mock;
@@ -666,6 +701,7 @@ function appPage(L) {
       <h1 class="h1 split">${A.h1}</h1>
       <p class="lead rv">${A.lead}</p>
       <div class="rv">${storeBadges(L, { link: false })}</div>
+      <a class="btn btn--light rv" style="margin-top:22px" href="${href(L, 'my')}"><span>${A.tryProto}</span><span class="btn__ico">${icon('arrow')}</span></a>
       <button class="elsa-launch" type="button" data-elsa-open hidden></button>
     </div>
     <div class="ahero__phones">
@@ -730,6 +766,7 @@ for (const L of LANGS) {
   write(p + 'buchen/index.html', book(L));
   write(p + 'shop/index.html', shop(L));
   write(p + 'app/index.html', appPage(L));
+  write(p + 'my/index.html', myProto(L));
   write(p + 'impressum/index.html', legal(L, 'impressum'));
   write(p + 'datenschutz/index.html', legal(L, 'datenschutz'));
 }

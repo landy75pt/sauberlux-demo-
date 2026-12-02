@@ -288,6 +288,7 @@ export default {
   },
 
   appPage: {
+    tryProto: "Try the prototype",
     title: '“My Sauberlux” app – Coming soon',
     desc: 'The “My Sauberlux” app: your cleaning schedule for the next 2 months, extra requests, Elsa – your assistant – by text or voice, reminders and payment by card or TWINT.',
     eyebrow: 'My Sauberlux · Coming soon', h1: 'Your home. <em>Under control.</em>',
