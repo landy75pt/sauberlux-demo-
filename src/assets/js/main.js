@@ -204,6 +204,8 @@
     };
     plzIn.addEventListener('input', checkPlz);
     const qp = new URLSearchParams(location.search).get('plz');
+    const qt = new URLSearchParams(location.search).get('type');
+    if (qt) { const r = bk.querySelector('input[name="type"][value="' + qt.replace(/[^a-z]/g, '') + '"]'); if (r) { r.checked = true; st.type = r.value; } }
     if (qp) { plzIn.value = qp.replace(/\D/g, '').slice(0, 4); }
     checkPlz();
 
