@@ -215,6 +215,7 @@ ${alts}
 <script>document.documentElement.classList.add('js')</script>
 <script src="${asset('js/main.js')}" defer></script>
 ${elsaVideo(L) ? `<meta name="elsa-video" content="${asset('video/' + elsaVideo(L))}">` : ''}
+<script src="${asset('js/elsa-kb.js')}" defer></script>
 <script src="${asset('js/elsa.js')}" defer></script>
 ${ld}
 </head>

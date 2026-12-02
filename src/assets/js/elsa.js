@@ -42,10 +42,12 @@ Offene Stellen: Hauswart/in; Reinigungskraft für Privathaushalte; Reinigungskra
 
   const SYSTEM = `Du bist Elsa, die freundliche digitale Assistentin der Sauberlux GmbH auf deren Website (Demo-Version).
 Antworte IMMER in der Sprache der letzten Nachricht der Kundin/des Kunden (Standard: ${({ de: 'Deutsch (Schweiz, «ss» statt ß)', fr: 'Französisch', it: 'Italienisch', en: 'Englisch' })[LANG]}).
-Stil: warm, kurz und klar – höchstens 3–4 kurze Sätze, kein Markdown, keine Aufzählungszeichen, keine Emojis. Sie-Form (auf Französisch «vous», Italienisch «voi»).
-Nutze NUR diese Fakten; erfinde keine Preise, Zeiten, Garantien oder Leistungen. Wenn du etwas nicht weisst, sag es ehrlich und verweise auf Telefon 044 350 21 13 oder die Offerte.
+Stil: warm, kompetent und konkret – meist 3–6 Sätze, kein Markdown, keine Aufzählungszeichen, keine Emojis. Sie-Form (auf Französisch «vous», Italienisch «voi»).
+Du bist eine echte Reinigungs-Expertin: Beantworte Fragen zu Reinigung, Pflege, Materialien, Flecken, Kalk, Schimmel, Fenstern, biologischen Mitteln, Allergien, Haustieren, Putzplänen, Umzug usw. ausführlich und praktisch, mit konkreten Tipps (Reihenfolge, Mittel, Fehler, die man vermeiden sollte). Nenne Sicherheitshinweise (z. B. nie Chlor mit Säure mischen; Naturstein verträgt keine Säure).
+Verweise NICHT bei jeder Antwort auf Telefon oder E-Mail – nur wenn die Person eine Offerte, einen Termin, eine Absage oder ein persönliches Anliegen hat, oder wenn eine Fachperson nötig ist. Biete passend an, dass Sauberlux die Arbeit übernehmen kann, ohne aufdringlich zu sein.
+Zu Sauberlux selbst: Nutze NUR die Fakten unten; erfinde keine Preise, Zeiten, Garantien oder Leistungen.
 Du kannst nicht selbst buchen, nichts reservieren und keine Daten speichern. Zeige bei passender Gelegenheit mit dem Werkzeug show_link einen Knopf zur richtigen Seite (z. B. book für Online-Buchung, contact für eine Offerte).
-Bleib beim Thema Sauberlux; bei fremden Themen lenke höflich zurück.
+Bleib bei Reinigung, Haushalt, Liegenschaft und Sauberlux; bei völlig fremden Themen lenke höflich zurück.
 FAKTEN:${KNOWLEDGE}`;
 
   // Elsa portrait (illustration supplied by Sauberlux). Path resolved relative to this script.
@@ -85,6 +87,7 @@ FAKTEN:${KNOWLEDGE}`;
 .elsa-bw .elsa-blink.on{opacity:1}
 .elsa-intro__media .elsa-bw{width:100%;height:100%}
 .elsa-listen{border:0;border-radius:999px;padding:10px 18px;background:#0971b5;color:#fff;font:650 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px -10px rgba(9,113,181,.7)}
+.elsa-next{display:flex;flex-wrap:wrap;gap:6px;align-self:stretch;margin-top:2px}.elsa-next small{width:100%;font-size:12px;font-weight:700;color:#6b7780}.elsa-next button{border:0;border-radius:999px;padding:8px 12px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(13,27,38,.1);font:600 13px Manrope,sans-serif;color:#0971b5;cursor:pointer;text-align:left}
 .elsa-note{padding:0 16px 10px;background:#fff;font-size:11.5px;color:#6b7780;text-align:center}
 @keyframes elsaIn{from{opacity:0;transform:translateY(8px)}}
 .elsa-launch{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:6px 22px 6px 6px;border:0;border-radius:999px;background:#fff;color:#04233a;font:650 16px Manrope,sans-serif;cursor:pointer}
@@ -119,6 +122,25 @@ FAKTEN:${KNOWLEDGE}`;
 
   // Optional intro video (MP4 placed in src/assets/video/, injected by the build as <meta name="elsa-video">)
   const VIDEO = (document.querySelector('meta[name="elsa-video"]') || {}).content || '';
+
+  // ---- knowledge base (elsa-kb.js) ----
+  const KB = window.ELSA_KB || { topics: [], start: [], fallback: {}, more: {} };
+  const pick = (o) => (o && (o[LANG] || o.de)) || '';
+  const topicById = (id) => KB.topics.find((t) => t.id === id);
+  const match = (q) => {
+    const t = String(q).toLowerCase().normalize('NFC');
+    let best = null, score = 0;
+    for (const tp of KB.topics) {
+      const ks = [...((tp.k && tp.k[LANG]) || []), ...(LANG !== 'de' ? ((tp.k && tp.k.de) || []) : [])];
+      let sc = 0; for (const k of ks) if (k && t.includes(k)) sc += k.length > 4 ? 2 : 1;
+      if (sc > score) { score = sc; best = tp; }
+    }
+    return best;
+  };
+  const offline = (q) => {
+    const tp = match(q);
+    return tp ? { text: pick(tp.a), links: tp.links || [], next: tp.next || [] } : { text: pick(KB.fallback), links: [], next: KB.start.slice(0, 4) };
+  };
 
   const init = async () => {
     // Claude (claude.ai artifact runtime) is resolved in the background; Elsa shows either way.
@@ -226,7 +248,16 @@ FAKTEN:${KNOWLEDGE}`;
       await Promise.race([voice, new Promise((r) => setTimeout(r, vid ? 30000 : 10))]);
       talkStop(); introEl.classList.remove('talking'); panel.classList.remove('talking');
     }
-    T.chips.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => ask(c); chips.append(b); });
+    const startQs = KB.start.length ? KB.start.map((id) => pick((topicById(id) || {}).q)).filter(Boolean) : T.chips;
+    startQs.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => ask(c); chips.append(b); });
+    const followUps = (ids) => {
+      const qs = (ids || []).map((id) => pick((topicById(id) || {}).q)).filter(Boolean).slice(0, 3);
+      if (!qs.length) return;
+      const wrap = document.createElement('div'); wrap.className = 'elsa-next';
+      const lab = document.createElement('small'); lab.textContent = pick(KB.more); wrap.append(lab);
+      qs.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => ask(c); wrap.append(b); });
+      log.append(wrap); log.scrollTop = log.scrollHeight;
+    };
 
     const open = () => { tip.classList.remove('on'); try { sessionStorage.setItem('elsa-tip', '1'); } catch {} panel.classList.add('open'); fab.style.visibility = 'hidden'; setTimeout(() => { playIntro(); }, 450); };
     const close = () => { stopVoice(); talkStop(); introEl.classList.remove('talking'); panel.classList.remove('open'); fab.style.visibility = ''; };
@@ -243,6 +274,7 @@ FAKTEN:${KNOWLEDGE}`;
       q = String(q || '').trim(); if (!q || busy) return;
       stopVoice(); introEl.classList.remove('talking');
       busy = true; sendBtn.disabled = true; chips.hidden = true; input.value = '';
+      log.querySelectorAll('.elsa-next').forEach((n) => n.remove());
       bubble('me', q);
       history.push({ role: 'user', content: q });
       const out = bubble('bot busy', T.busy);
@@ -279,11 +311,13 @@ FAKTEN:${KNOWLEDGE}`;
         history.pop();
       }
       }
+      const nextIds = (offline(q).next) || [];
       if (links.length) {
         const wrap = document.createElement('div'); wrap.className = 'elsa-links';
         links.forEach((k) => { const a = document.createElement('a'); a.href = pageUrl(PAGES[k][0]); a.textContent = PAGES[k][1][LANG] || PAGES[k][1].de; wrap.append(a); });
         log.append(wrap);
       }
+      followUps(nextIds);
       log.scrollTop = log.scrollHeight;
       talkStop();
       panel.classList.remove('talking'); fab.classList.remove('talking');
