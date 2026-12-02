@@ -5,6 +5,7 @@ Es handelt sich ausschliesslich um einen **Entwurf**: Die echte Website sauberlu
 
 - 4 Sprachen: Deutsch (Standard, Schweizer Rechtschreibung mit «ss»), Französisch, Italienisch, Englisch
 - 14 Seiten pro Sprache (58 HTML-Seiten insgesamt)
+- Online: https://landy75pt.github.io/sauberlux-demo-/ (GitHub Pages)
 - Alle Seiten mit `noindex, nofollow` und einem dezenten «Demo»-Hinweis im Footer
 
 ## Starten
@@ -16,7 +17,7 @@ node scripts/check-i18n.mjs # prüft, ob alle Sprachen vollständig sind
 node scripts/check-links.mjs # prüft alle internen Links und Bilder
 ```
 
-Keine Abhängigkeiten: nur Node.js ≥ 18. Für GitHub Pages: `BASE=/sauberlux-demo/ SITE=https://landy75pt.github.io/sauberlux-demo node src/build.mjs`.
+Keine Abhängigkeiten: nur Node.js ≥ 18. Für GitHub Pages: `BASE=/sauberlux-demo-/ SITE=https://landy75pt.github.io/sauberlux-demo- node src/build.mjs`.
 
 ## Aufbau
 
