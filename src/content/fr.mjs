@@ -35,7 +35,6 @@ export default {
       eyebrow: 'Nettoyage & facility management · Zurich',
       h1: ['Du temps pour', 'ce qui compte <em>vraiment.</em>'],
       lead: 'Nous nettoyons appartements, cabinets, bureaux et immeubles dans la région de Zurich – avec des équipes fixes qui connaissent vos lieux. Vous rentrez chez vous. Tout est tout simplement parfait.',
-      svc: ["Nettoyage","Nettoyage de fin de bail"],
       plzLabel: 'Votre code postal', plzPlaceholder: 'p. ex. 8057', plzBtn: 'Vérifier la disponibilité',
       trust: ['Assurés en responsabilité civile', 'Des équipes fixes', 'Toujours en binôme'],
       scroll: 'Défiler',

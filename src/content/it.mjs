@@ -35,7 +35,6 @@ export default {
       eyebrow: "Pulizie & Facility Management · Zurigo",
       h1: ["Tempo per ciò", "che conta <em>davvero</em>."],
       lead: "Puliamo appartamenti, studi medici, uffici e immobili nella regione di Zurigo – con team fissi che conoscono i vostri spazi. Rientrate a casa. E tutto è semplicemente perfetto.",
-      svc: ["Pulizia","Pulizia di trasloco"],
       plzLabel: "Il vostro NPA", plzPlaceholder: "p. es. 8057", plzBtn: "Verifica disponibilità",
       trust: ["Assicurati RC", "Team fissi", "Sempre in coppia"],
       scroll: "Scorri",

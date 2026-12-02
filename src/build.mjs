@@ -293,14 +293,11 @@ function home(L) {
     <p class="eyebrow eyebrow--light hero__eb">${H.hero.eyebrow}</p>
     <h1 class="hero__h1">${H.hero.h1.map((l, i) => `<span class="line"><span style="--i:${i}">${l}</span></span>`).join('')}</h1>
     <p class="hero__lead">${H.hero.lead}</p>
-    <form class="quick" action="${plzAction}" method="get" data-plz>
-      <div class="quick__svc" role="radiogroup">${H.hero.svc.map((t, i) => `<label class="quick__opt"><input type="radio" name="type" value="${['standard', 'move'][i]}"${i === 0 ? ' checked' : ''}><span>${icon(['sparkle', 'truck'][i])}${t}</span></label>`).join('')}</div>
-      <div class="plz">
-        <label class="sr" for="hero-plz">${H.hero.plzLabel}</label>
-        <span class="plz__ico">${icon('pin')}</span>
-        <input id="hero-plz" name="plz" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" placeholder="${H.hero.plzPlaceholder}" required>
-        <button class="btn btn--primary" type="submit"><span>${H.hero.plzBtn}</span><span class="btn__ico">${icon('arrow')}</span></button>
-      </div>
+    <form class="plz" action="${plzAction}" method="get" data-plz>
+      <label class="sr" for="hero-plz">${H.hero.plzLabel}</label>
+      <span class="plz__ico">${icon('pin')}</span>
+      <input id="hero-plz" name="plz" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" placeholder="${H.hero.plzPlaceholder}" required>
+      <button class="btn btn--primary" type="submit"><span>${H.hero.plzBtn}</span><span class="btn__ico">${icon('arrow')}</span></button>
     </form>
     <ul class="hero__trust">${H.hero.trust.map((t, i) => `<li>${icon(['shield', 'users', 'sparkle'][i])}${t}</li>`).join('')}</ul>
   </div>

@@ -35,7 +35,6 @@ export default {
       eyebrow: 'Cleaning & Facility Management · Zurich',
       h1: ['Time for what', '<em>truly</em> matters.'],
       lead: 'We clean homes, practices, offices and properties across the Zurich region – with dedicated teams who know your space. You come home. Everything is simply perfect.',
-      svc: ["Cleaning","Move-out cleaning"],
       plzLabel: 'Your postcode', plzPlaceholder: 'e.g. 8057', plzBtn: 'Check availability',
       trust: ['Fully liability-insured', 'Dedicated teams', 'We work in pairs'],
       scroll: 'Scroll',

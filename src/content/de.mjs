@@ -35,7 +35,6 @@ export default {
       eyebrow: 'Reinigung & Facility Management · Zürich',
       h1: ['Zeit für das,', 'was <em>wirklich</em> zählt.'],
       lead: 'Wir reinigen Wohnungen, Praxen, Büros und Liegenschaften in der Region Zürich – mit festen Teams, die Ihre Räume kennen. Sie kommen nach Hause. Alles ist einfach perfekt.',
-      svc: ["Reinigung","Umzugsreinigung"],
       plzLabel: 'Ihre Postleitzahl', plzPlaceholder: 'z. B. 8057', plzBtn: 'Verfügbarkeit prüfen',
       trust: ['Haftpflichtversichert', 'Feste Teams', 'Arbeit in Zweierteams'],
       scroll: 'Scrollen',
