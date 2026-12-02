@@ -3,10 +3,10 @@
 (() => {
   const LANG = (document.documentElement.lang || 'de').slice(0, 2);
   const T = {
-    de: { intro: "Hallo, ich bin Elsa – die digitale Assistentin von Sauberlux. Ich bin kein Mensch, aber ich kann Ihnen bei vielem helfen. Und wenn Ihr Anliegen etwas Besonderes ist, filtert unser Team im Hintergrund Ihre Anfrage, weiss genau, was Sie brauchen – und hilft Ihnen so schneller weiter.", sound: "Ton ein/aus", open: 'Mit Elsa chatten', tip: 'Grüezi! Ich bin Elsa – kann ich Ihnen helfen?', title: 'Elsa', sub: 'Ihre Sauberlux-Assistentin', hello: 'Grüezi! Ich bin Elsa, die digitale Assistentin von Sauberlux. Wie kann ich Ihnen helfen?', ph: 'Ihre Frage an Elsa …', send: 'Senden', close: 'Schliessen', demo: 'Demo · Elsa kann sich irren. Verbindliche Auskünfte: 044 350 21 13', err: 'Entschuldigung, gerade klappt es nicht. Versuchen Sie es bitte gleich nochmals oder rufen Sie uns an: 044 350 21 13.', busy: 'Elsa schreibt …', chips: ['Was kostet eine Reinigung?', 'Kommt immer das gleiche Team?', 'Ich ziehe um – helfen Sie mir?', 'Was ist DEIA?'] },
-    fr: { intro: "Bonjour, je suis Elsa – l’assistante numérique de Sauberlux. Je ne suis pas une personne, mais je peux vous aider pour beaucoup de choses. Et si votre demande est particulière, notre équipe en coulisses la trie, sait exactement ce dont vous avez besoin – et vous aide ainsi plus rapidement.", sound: "Son activé/désactivé", open: 'Discuter avec Elsa', tip: 'Bonjour ! Je suis Elsa – puis-je vous aider ?', title: 'Elsa', sub: 'Votre assistante Sauberlux', hello: 'Bonjour ! Je suis Elsa, l’assistante numérique de Sauberlux. Comment puis-je vous aider ?', ph: 'Votre question pour Elsa …', send: 'Envoyer', close: 'Fermer', demo: 'Démo · Elsa peut se tromper. Informations fiables : 044 350 21 13', err: 'Désolée, cela ne fonctionne pas pour le moment. Réessayez dans un instant ou appelez-nous : 044 350 21 13.', busy: 'Elsa écrit …', chips: ['Combien coûte un nettoyage ?', 'Est-ce toujours la même équipe ?', 'Je déménage – pouvez-vous m’aider ?', 'Qu’est-ce que DEIA ?'] },
-    it: { intro: "Buongiorno, sono Elsa – l’assistente digitale di Sauberlux. Non sono una persona, ma posso aiutarvi in molte cose. E se la vostra richiesta è particolare, il nostro team dietro le quinte la filtra, capisce esattamente di cosa avete bisogno – e vi aiuta più rapidamente.", sound: "Audio sì/no", open: 'Chatta con Elsa', tip: 'Buongiorno! Sono Elsa – posso aiutarvi?', title: 'Elsa', sub: 'La vostra assistente Sauberlux', hello: 'Buongiorno! Sono Elsa, l’assistente digitale di Sauberlux. Come posso aiutarvi?', ph: 'La vostra domanda per Elsa …', send: 'Invia', close: 'Chiudi', demo: 'Demo · Elsa può sbagliare. Informazioni vincolanti: 044 350 21 13', err: 'Mi dispiace, al momento non funziona. Riprovate tra poco o chiamateci: 044 350 21 13.', busy: 'Elsa sta scrivendo …', chips: ['Quanto costa una pulizia?', 'Viene sempre lo stesso team?', 'Trasloco – potete aiutarmi?', 'Che cos’è DEIA?'] },
-    en: { intro: "Hello, I’m Elsa – Sauberlux’s digital assistant. I’m not a human, but I can help you with a lot. And if your request is something special, our team behind the scenes filters it, knows exactly what you need – and gets you help faster.", sound: "Sound on/off", open: 'Chat with Elsa', tip: 'Hi! I’m Elsa – can I help you?', title: 'Elsa', sub: 'Your Sauberlux assistant', hello: 'Hello! I’m Elsa, Sauberlux’s digital assistant. How can I help you today?', ph: 'Ask Elsa a question …', send: 'Send', close: 'Close', demo: 'Demo · Elsa can make mistakes. For binding information call 044 350 21 13', err: 'Sorry, that didn’t work just now. Please try again in a moment or call us on 044 350 21 13.', busy: 'Elsa is typing …', chips: ['How much does a cleaning cost?', 'Is it always the same team?', 'I’m moving – can you help?', 'What is DEIA?'] },
+    de: { listen: "Elsa anhören", soundErr: "Ton nicht verfügbar", intro: "Hallo, ich bin Elsa – die digitale Assistentin von Sauberlux. Ich bin kein Mensch, aber ich kann Ihnen bei vielem helfen. Und wenn Ihr Anliegen etwas Besonderes ist, filtert unser Team im Hintergrund Ihre Anfrage, weiss genau, was Sie brauchen – und hilft Ihnen so schneller weiter.", sound: "Ton ein/aus", open: 'Mit Elsa chatten', tip: 'Grüezi! Ich bin Elsa – kann ich Ihnen helfen?', title: 'Elsa', sub: 'Ihre Sauberlux-Assistentin', hello: 'Grüezi! Ich bin Elsa, die digitale Assistentin von Sauberlux. Wie kann ich Ihnen helfen?', ph: 'Ihre Frage an Elsa …', send: 'Senden', close: 'Schliessen', demo: 'Demo · Elsa kann sich irren. Verbindliche Auskünfte: 044 350 21 13', err: 'Entschuldigung, gerade klappt es nicht. Versuchen Sie es bitte gleich nochmals oder rufen Sie uns an: 044 350 21 13.', busy: 'Elsa schreibt …', chips: ['Was kostet eine Reinigung?', 'Kommt immer das gleiche Team?', 'Ich ziehe um – helfen Sie mir?', 'Was ist DEIA?'] },
+    fr: { listen: "Écouter Elsa", soundErr: "Son indisponible", intro: "Bonjour, je suis Elsa – l’assistante numérique de Sauberlux. Je ne suis pas une personne, mais je peux vous aider pour beaucoup de choses. Et si votre demande est particulière, notre équipe en coulisses la trie, sait exactement ce dont vous avez besoin – et vous aide ainsi plus rapidement.", sound: "Son activé/désactivé", open: 'Discuter avec Elsa', tip: 'Bonjour ! Je suis Elsa – puis-je vous aider ?', title: 'Elsa', sub: 'Votre assistante Sauberlux', hello: 'Bonjour ! Je suis Elsa, l’assistante numérique de Sauberlux. Comment puis-je vous aider ?', ph: 'Votre question pour Elsa …', send: 'Envoyer', close: 'Fermer', demo: 'Démo · Elsa peut se tromper. Informations fiables : 044 350 21 13', err: 'Désolée, cela ne fonctionne pas pour le moment. Réessayez dans un instant ou appelez-nous : 044 350 21 13.', busy: 'Elsa écrit …', chips: ['Combien coûte un nettoyage ?', 'Est-ce toujours la même équipe ?', 'Je déménage – pouvez-vous m’aider ?', 'Qu’est-ce que DEIA ?'] },
+    it: { listen: "Ascolta Elsa", soundErr: "Audio non disponibile", intro: "Buongiorno, sono Elsa – l’assistente digitale di Sauberlux. Non sono una persona, ma posso aiutarvi in molte cose. E se la vostra richiesta è particolare, il nostro team dietro le quinte la filtra, capisce esattamente di cosa avete bisogno – e vi aiuta più rapidamente.", sound: "Audio sì/no", open: 'Chatta con Elsa', tip: 'Buongiorno! Sono Elsa – posso aiutarvi?', title: 'Elsa', sub: 'La vostra assistente Sauberlux', hello: 'Buongiorno! Sono Elsa, l’assistente digitale di Sauberlux. Come posso aiutarvi?', ph: 'La vostra domanda per Elsa …', send: 'Invia', close: 'Chiudi', demo: 'Demo · Elsa può sbagliare. Informazioni vincolanti: 044 350 21 13', err: 'Mi dispiace, al momento non funziona. Riprovate tra poco o chiamateci: 044 350 21 13.', busy: 'Elsa sta scrivendo …', chips: ['Quanto costa una pulizia?', 'Viene sempre lo stesso team?', 'Trasloco – potete aiutarmi?', 'Che cos’è DEIA?'] },
+    en: { listen: "Listen to Elsa", soundErr: "Sound unavailable", intro: "Hello, I’m Elsa – Sauberlux’s digital assistant. I’m not a human, but I can help you with a lot. And if your request is something special, our team behind the scenes filters it, knows exactly what you need – and gets you help faster.", sound: "Sound on/off", open: 'Chat with Elsa', tip: 'Hi! I’m Elsa – can I help you?', title: 'Elsa', sub: 'Your Sauberlux assistant', hello: 'Hello! I’m Elsa, Sauberlux’s digital assistant. How can I help you today?', ph: 'Ask Elsa a question …', send: 'Send', close: 'Close', demo: 'Demo · Elsa can make mistakes. For binding information call 044 350 21 13', err: 'Sorry, that didn’t work just now. Please try again in a moment or call us on 044 350 21 13.', busy: 'Elsa is typing …', chips: ['How much does a cleaning cost?', 'Is it always the same team?', 'I’m moving – can you help?', 'What is DEIA?'] },
   }[LANG] || null;
   if (!T) return;
 
@@ -80,6 +80,11 @@ FAKTEN:${KNOWLEDGE}`;
 .elsa-form input:focus{box-shadow:inset 0 0 0 2px #0971b5}
 .elsa-form button{width:46px;height:46px;border-radius:50%;border:0;background:#0971b5;color:#fff;font-size:20px;cursor:pointer}
 .elsa-form button:disabled{opacity:.4}
+.elsa-bw{position:relative;display:block;border-radius:50%;overflow:hidden;flex:none}
+.elsa-bw .elsa-blink{position:absolute;inset:0;width:100%;height:100%;opacity:0;clip-path:inset(33% 29% 47% 34%);pointer-events:none}
+.elsa-bw .elsa-blink.on{opacity:1}
+.elsa-intro__media .elsa-bw{width:100%;height:100%}
+.elsa-listen{border:0;border-radius:999px;padding:10px 18px;background:#0971b5;color:#fff;font:650 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px -10px rgba(9,113,181,.7)}
 .elsa-note{padding:0 16px 10px;background:#fff;font-size:11.5px;color:#6b7780;text-align:center}
 @keyframes elsaIn{from{opacity:0;transform:translateY(8px)}}
 .elsa-launch{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:6px 22px 6px 6px;border:0;border-radius:999px;background:#fff;color:#04233a;font:650 16px Manrope,sans-serif;cursor:pointer}
@@ -101,28 +106,41 @@ FAKTEN:${KNOWLEDGE}`;
 @keyframes elsaPulse{0%{box-shadow:0 0 0 0 rgba(43,168,224,.7)}100%{box-shadow:0 0 0 14px rgba(43,168,224,0)}}
 @media (prefers-reduced-motion:reduce){.elsa-av{animation:none!important}}`;
 
+  // Blinking eyes: overlay frame clipped to the eye area
+  const BLINK = () => ME ? new URL('../img/elsa-f-blink.webp', ME).href : '';
+  const withBlink = (html) => '<span class="elsa-bw">' + html + '<img class="elsa-blink" src="' + BLINK() + '" alt="" decoding="async"></span>';
+  function startBlink(root) {
+    (function loop() { setTimeout(() => {
+      root.querySelectorAll('.elsa-blink').forEach((b) => { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 140); });
+      if (Math.random() < 0.15) setTimeout(() => root.querySelectorAll('.elsa-blink').forEach((b) => { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120); }), 320);
+      loop();
+    }, 2600 + Math.random() * 3200); })();
+  }
+
   // Optional intro video (MP4 placed in src/assets/video/, injected by the build as <meta name="elsa-video">)
   const VIDEO = (document.querySelector('meta[name="elsa-video"]') || {}).content || '';
 
   const init = async () => {
     // Claude (claude.ai artifact runtime) is resolved in the background; Elsa shows either way.
-    let sample = null, tts = null;
+    let sample = null, tts = null, ttsReady;
+    const ttsP = new Promise((r) => { ttsReady = r; });
     (async () => {
       for (let i = 0; i < 50 && !(window.claude && typeof window.claude.use === 'function'); i++) await new Promise((r) => setTimeout(r, 200));
-      if (!window.claude || typeof window.claude.use !== 'function') return;
-      try { sample = await window.claude.use('sample'); } catch { sample = null; }
+      if (!window.claude || typeof window.claude.use !== 'function') return ttsReady(null);
       try { tts = await window.claude.use('tts'); } catch { tts = null; }
+      ttsReady(tts);
+      try { sample = await window.claude.use('sample'); } catch { sample = null; }
       if (tts && typeof onTts === 'function') onTts();
     })();
 
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     const fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'elsa-fab'; fab.setAttribute('aria-label', T.open);
-    fab.innerHTML = avatar() + '<span class="dot"></span><span class="lbl"></span>';
+    fab.innerHTML = withBlink(avatar()) + '<span class="dot"></span><span class="lbl"></span>';
     fab.querySelector('.lbl').textContent = T.open;
     const panel = document.createElement('section');
     panel.className = 'elsa-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', T.title);
-    panel.innerHTML = `<header class="elsa-head">${avatar(160)}<div><b></b><small></small></div><button class="elsa-x elsa-snd" type="button"></button><button class="elsa-x elsa-close" type="button">×</button></header>
+    panel.innerHTML = `<header class="elsa-head">${withBlink(avatar(160))}<div><b></b><small></small></div><button class="elsa-x elsa-snd" type="button"></button><button class="elsa-x elsa-close" type="button">×</button></header>
       <div class="elsa-log" aria-live="polite"></div><div class="elsa-chips"></div>
       <form class="elsa-form"><input autocomplete="off" maxlength="600"><button type="submit">↑</button></form><p class="elsa-note"></p>`;
     panel.querySelector('b').textContent = T.title;
@@ -158,19 +176,35 @@ FAKTEN:${KNOWLEDGE}`;
     sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('elsa-sound', soundOn ? '1' : '0'); } catch {} if (vid) vid.muted = !soundOn; if (!soundOn) { try { tts && tts.stop(); } catch {} } paintSnd(); };
     const stopVoice = () => { if (vid && !vid.paused) vid.pause(); try { tts && tts.stop(); } catch {} };
     // Natural voice: Claude voice in the claude.ai runtime (tts capability). No robotic browser voice.
-    const say = (text) => {
-      if (!tts || !soundOn || !text) return Promise.resolve(false);
-      return tts.speak(String(text).replace(/\s+/g, ' ').slice(0, 1900), { voice: 'airy', language: LANG, rate: 1 }).then(() => true, () => false);
+    const note = panel.querySelector('.elsa-note');
+    const say = async (text) => {
+      if (!soundOn || !text) return false;
+      if (!tts) tts = await Promise.race([ttsP, new Promise((r) => setTimeout(() => r(null), 3000))]);
+      if (!tts) { if (window.claude) note.textContent = T.soundErr + ' (tts) · ' + T.demo; return false; }
+      try { await tts.speak(String(text).replace(/\s+/g, ' ').slice(0, 1900), { voice: 'airy', language: LANG, rate: 1 }); note.textContent = T.demo; return true; }
+      catch (e) { note.textContent = T.soundErr + ' (' + ((e && e.code) || 'error') + ') · ' + T.demo; return false; }
     };
 
     // ---- intro: big Elsa, spoken + typed ----
     const introEl = document.createElement('div');
     introEl.className = 'elsa-intro';
-    introEl.innerHTML = '<div class="elsa-intro__av"><span class="ring"></span><span class="ring r2"></span><div class="elsa-intro__media">' + avatar(512) + '</div></div><p class="elsa-intro__name"></p><p class="elsa-intro__txt"></p>';
+    introEl.innerHTML = '<div class="elsa-intro__av"><span class="ring"></span><span class="ring r2"></span><div class="elsa-intro__media">' + withBlink(avatar(512)) + '</div></div><p class="elsa-intro__name"></p><p class="elsa-intro__txt"></p><button class="elsa-listen" type="button" hidden></button>';
     introEl.querySelector('.elsa-intro__name').textContent = T.title + ' · ' + T.sub;
     const introTxt = introEl.querySelector('.elsa-intro__txt');
     log.append(introEl);
     const talkStart = () => {}; const talkStop = () => {};
+    startBlink(fab); startBlink(panel);
+    const listen = introEl.querySelector('.elsa-listen');
+    listen.textContent = '▶ ' + T.listen;
+    const showListen = () => { listen.hidden = false; };
+    if (VIDEO) showListen(); else ttsP.then((t) => { if (t) { showListen(); sndBtn.hidden = false; } });
+    listen.onclick = async () => {
+      soundOn = true; try { localStorage.setItem('elsa-sound', '1'); } catch {} paintSnd();
+      introEl.classList.add('talking');
+      if (vid) { try { vid.currentTime = 0; vid.muted = false; await vid.play(); } catch {} await new Promise((r) => { vid.onended = r; setTimeout(r, 30000); }); }
+      else await say(T.intro);
+      introEl.classList.remove('talking');
+    };
     if (VIDEO) {
       const media = introEl.querySelector('.elsa-intro__media');
       vid = document.createElement('video');
@@ -187,7 +221,7 @@ FAKTEN:${KNOWLEDGE}`;
       talkStart();
       const words = T.intro.split(' ');
       let per = 55, voice = Promise.resolve();
-      if (!vid && tts && soundOn) { voice = say(T.intro); per = 330; }
+      if (!vid && soundOn && window.claude) { voice = say(T.intro); per = 300; }
       if (vid) {
         try { vid.currentTime = 0; vid.muted = !soundOn; await vid.play(); } catch { try { vid.muted = true; soundOn = false; paintSnd(); await vid.play(); } catch {} }
         const dur = isFinite(vid.duration) && vid.duration > 2 ? vid.duration : 18;
@@ -259,7 +293,7 @@ FAKTEN:${KNOWLEDGE}`;
         log.append(wrap);
       }
       log.scrollTop = log.scrollHeight;
-      if (tts && soundOn && !out.classList.contains('busy')) say(out.textContent);
+      if (soundOn && window.claude && !out.classList.contains('busy')) say(out.textContent);
       talkStop();
       panel.classList.remove('talking'); fab.classList.remove('talking');
       busy = false; sendBtn.disabled = false; input.focus();
